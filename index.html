@@ -1,0 +1,2013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SalesMaster - Never Freeze on a Sales Call Again</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --cream: #F5F2E8;
+      --dark: #0a0a0a;
+      --gold: #D4A853;
+      --text-dark: #1a1a1a;
+      --text-light: #f5f5f5;
+      --red: #e63946;
+      --orange: #f4a261;
+    }
+
+    html {
+      scroll-behavior: auto;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1.5rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: transparent;
+      transition: background 0.3s ease;
+    }
+
+    nav.scrolled {
+      background: rgba(245, 242, 232, 0.95);
+      backdrop-filter: blur(10px);
+    }
+
+    nav.scrolled.dark {
+      background: rgba(10, 10, 10, 0.95);
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      text-decoration: none;
+      transition: color 0.4s ease;
+    }
+
+    nav.dark .logo {
+      color: var(--text-light);
+    }
+
+    .nav-cta {
+      background: var(--text-dark);
+      color: var(--cream);
+      padding: 0.75rem 1.5rem;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+    }
+
+    nav.dark .nav-cta {
+      background: var(--cream);
+      color: var(--dark);
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      background: var(--gold);
+      color: var(--dark);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 4rem 4rem;
+      background: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 11vw, 10rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--text-dark);
+      position: relative;
+      z-index: 2;
+      max-width: 1400px;
+    }
+
+    .hero-headline span {
+      display: block;
+      opacity: 0;
+      transform: translateY(40px);
+      filter: blur(6px);
+    }
+
+    .hero-headline span:nth-child(1) {
+      animation: heroReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+    }
+
+    .hero-headline span:nth-child(2) {
+      animation: heroReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards;
+    }
+
+    .hero-headline span:nth-child(3) {
+      animation: heroReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.55s forwards;
+    }
+
+    .hero-headline .accent {
+      color: var(--gold);
+      display: inline-block;
+    }
+
+    @keyframes heroReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(40px);
+        filter: blur(6px);
+      }
+      50% {
+        filter: blur(0);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
+
+    /* Crisis Section - DRAMATIC STATS */
+    .crisis {
+      background: var(--dark);
+      color: var(--text-light);
+      min-height: 200vh;
+      position: relative;
+    }
+
+    .crisis-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 4rem 2rem;
+    }
+
+    .crisis-intro {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .crisis-intro h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 4vw, 2.8rem);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      opacity: 0;
+      transform: translateY(120px);
+      will-change: transform, opacity;
+    }
+
+    .crisis-intro p {
+      font-size: 1rem;
+      color: #888;
+      opacity: 0;
+      transform: translateY(80px);
+      will-change: transform, opacity;
+    }
+
+    .stats-container {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 0 2rem;
+    }
+
+    .stat-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.4rem;
+      opacity: 0;
+      transform: translateY(80px) scale(0.9);
+      will-change: transform, opacity;
+    }
+
+    .stat-block {
+      height: 70px;
+      width: 180px;
+      background: var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: scale(0.8);
+      opacity: 0;
+      will-change: transform, opacity;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      transition: box-shadow 0.3s ease;
+    }
+
+    .stat-block.landed {
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .stat-block.orange {
+      background: var(--orange);
+    }
+
+    .stat-block.gold {
+      background: var(--gold);
+    }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--dark);
+    }
+
+    .stat-text {
+      font-size: 0.9rem;
+      line-height: 1.4;
+      color: var(--text-light);
+      max-width: 320px;
+      opacity: 0;
+      transform: translateY(30px);
+      will-change: transform, opacity;
+    }
+
+    /* Text Reveal Section - CINEMATIC */
+    .text-reveal {
+      background: var(--dark);
+      color: var(--text-light);
+      min-height: 180vh;
+      padding: 0 2rem;
+      position: relative;
+    }
+
+    .text-reveal-sticky {
+      position: sticky;
+      top: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .reveal-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.4;
+      max-width: 850px;
+    }
+
+    .reveal-text .word {
+      display: inline;
+      color: #222;
+      transition: color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                  text-shadow 0.4s ease;
+      transform: translateY(0);
+    }
+
+    .reveal-text .word.active {
+      color: var(--text-light);
+      text-shadow: 0 0 30px rgba(255,255,255,0.3);
+    }
+
+    /* Highlight key words */
+    .reveal-text .word.highlight.active {
+      color: var(--gold);
+      text-shadow: 0 0 40px rgba(212, 168, 83, 0.5);
+    }
+
+    .reveal-intro {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: #555;
+      margin-bottom: 3rem;
+      opacity: 0.8;
+    }
+
+    /* Introducing Section - THEATRICAL BUILD-UP */
+    .introducing {
+      background: var(--dark);
+      min-height: 150vh;
+      position: relative;
+    }
+
+    .introducing-sticky {
+      position: sticky;
+      top: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .introducing-content {
+      opacity: 1;
+    }
+
+    .intro-label {
+      font-size: clamp(1.5rem, 4vw, 3rem);
+      text-transform: uppercase;
+      letter-spacing: 20px;
+      color: var(--text-light);
+      opacity: 0;
+      transform: translateY(60px) scale(0.8);
+      position: relative;
+      /* Smooth transitions */
+      transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                  transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Cinematic line that expands */
+    .intro-label::before {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transform: translateX(-50%);
+      transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .intro-label.active::before {
+      width: 100%;
+    }
+
+    /* Product Reveal Section - THE BIG MOMENT - EPIC */
+    .product-reveal {
+      background: var(--dark);
+      min-height: 180vh;
+      position: relative;
+    }
+
+    .product-reveal-sticky {
+      position: sticky;
+      top: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* Background overlay that fades to reveal cream */
+    .product-reveal-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--cream);
+      opacity: 0;
+      pointer-events: none;
+      /* Smooth CSS transition for butter-smooth feel */
+      transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .product-content {
+      opacity: 0;
+      position: relative;
+      z-index: 2;
+      /* Smooth transitions */
+      transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                  transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .product-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 14vw, 10rem);
+      font-weight: 900;
+      color: var(--text-light);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      position: relative;
+      /* Smooth color transition */
+      transition: color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                  text-shadow 0.4s ease-out;
+    }
+
+    /* Glow effect on dark background */
+    .product-title.glowing {
+      text-shadow: 0 0 80px rgba(255,255,255,0.5),
+                   0 0 150px rgba(212, 168, 83, 0.4);
+    }
+
+    /* Subtle gold underline that grows */
+    .product-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      width: var(--underline-width, 0%);
+      height: 4px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      transform: translateX(-50%);
+      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Solution Section - THE PROMISE */
+    .solution {
+      background: var(--cream);
+      color: var(--text-dark);
+      min-height: 160vh;
+      position: relative;
+    }
+
+    .solution-sticky {
+      position: sticky;
+      top: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+
+    .solution-intro {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      transform: translateY(80px);
+      will-change: transform, opacity;
+    }
+
+    .solution h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 6vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      transform: translateY(120px) scale(0.9);
+      will-change: transform, opacity;
+    }
+
+    .solution-sub {
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      color: #666;
+      max-width: 700px;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+      opacity: 0;
+      transform: translateY(100px);
+      will-change: transform, opacity;
+    }
+
+    .solution-tagline {
+      font-size: 1.2rem;
+      color: var(--text-dark);
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(80px);
+      will-change: transform, opacity;
+    }
+
+    /* How It Works - STEP BY STEP */
+    .how-it-works {
+      background: var(--cream);
+      min-height: 180vh;
+      position: relative;
+    }
+
+    .how-it-works-sticky {
+      position: sticky;
+      top: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      text-align: center;
+      margin-bottom: 2rem;
+      opacity: 0;
+      transform: translateY(40px);
+      will-change: transform, opacity;
+    }
+
+    .steps-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .step {
+      opacity: 0;
+      transform: translateY(60px);
+      will-change: transform, opacity;
+      background: white;
+      padding: 1.5rem;
+      border-radius: 4px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+
+    .step.active {
+      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    }
+
+    .step-number {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 2px;
+      margin-bottom: 0.75rem;
+    }
+
+    .step h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      margin-bottom: 0.75rem;
+      color: var(--text-dark);
+    }
+
+    .step p {
+      color: #666;
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    /* Difference Section - DRAMATIC COMPARISON */
+    .difference {
+      background: var(--dark);
+      color: var(--text-light);
+      min-height: 180vh;
+      position: relative;
+    }
+
+    .difference-sticky {
+      position: sticky;
+      top: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 3rem 2rem;
+      perspective: 1200px;
+    }
+
+    .difference .section-title {
+      color: var(--text-light);
+    }
+
+    .comparison {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .comparison {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+    }
+
+    .comparison-col {
+      opacity: 0;
+      transform: translateX(-40px);
+      will-change: transform, opacity;
+      background: #111;
+      padding: 1.5rem;
+      border-radius: 4px;
+    }
+
+    .comparison-col:nth-child(2) {
+      transform: translateX(40px);
+    }
+
+    .comparison-col.highlight {
+      background: #1a1a1a;
+      border: 1px solid var(--gold);
+    }
+
+    .comparison-col h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid #333;
+    }
+
+    .comparison-col.highlight h3 {
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .comparison-col ul {
+      list-style: none;
+    }
+
+    .comparison-col li {
+      padding: 0.75rem 0;
+      font-size: 1rem;
+      color: #777;
+      border-bottom: 1px solid #222;
+      opacity: 0;
+      transform: translateX(-10px);
+      will-change: transform, opacity;
+    }
+
+    .comparison-col.highlight li {
+      color: var(--text-light);
+      transform: translateX(10px);
+    }
+
+    .comparison-col li::before {
+      content: "→ ";
+      color: #444;
+      margin-right: 0.5rem;
+    }
+
+    .comparison-col.highlight li::before {
+      color: var(--gold);
+    }
+
+    /* Numbers Section - PROOF */
+    .numbers {
+      background: var(--cream);
+      text-align: center;
+      min-height: 160vh;
+      position: relative;
+    }
+
+    .numbers-sticky {
+      position: sticky;
+      top: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .numbers-grid {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .numbers-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .number-item {
+      opacity: 0;
+      transform: translateY(40px);
+      will-change: transform, opacity;
+      background: white;
+      padding: 1.5rem 1.25rem;
+      border-radius: 4px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+
+    .number-item.active {
+      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    }
+
+    .number-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      color: var(--gold);
+      text-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .number-label {
+      font-size: 0.85rem;
+      color: #555;
+      line-height: 1.4;
+      max-width: 200px;
+      margin: 0 auto;
+    }
+
+    /* Pricing Section - THE OFFER */
+    .pricing {
+      background: var(--dark);
+      color: var(--text-light);
+      padding: 8rem 2rem;
+      text-align: center;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .pricing .section-title {
+      color: var(--text-light);
+      margin-bottom: 4rem;
+      opacity: 0;
+      transform: translateY(80px);
+      will-change: transform, opacity;
+    }
+
+    .pricing-card {
+      max-width: 500px;
+      width: 100%;
+      background: #111;
+      padding: 2.5rem;
+      border-radius: 4px;
+      opacity: 0;
+      transform: translateY(40px);
+      will-change: transform, opacity;
+    }
+
+    .pricing-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .pricing-features {
+      list-style: none;
+      margin-bottom: 2rem;
+      text-align: left;
+    }
+
+    .pricing-features li {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid #222;
+      color: #aaa;
+      opacity: 0;
+      transform: translateX(-15px);
+      will-change: transform, opacity;
+    }
+
+    .pricing-features li::before {
+      content: "✓ ";
+      color: var(--gold);
+    }
+
+    .pricing-options {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .price-option {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      background: #1a1a1a;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+
+    .price-option:hover {
+      transform: translateX(5px);
+    }
+
+    .price-option:hover {
+      background: #222;
+    }
+
+    .price-option.selected {
+      background: var(--gold);
+      color: var(--dark);
+    }
+
+    .price-amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .price-save {
+      font-size: 0.85rem;
+      color: var(--gold);
+    }
+
+    .price-option.selected .price-save {
+      color: var(--dark);
+    }
+
+    .pricing-cta {
+      display: block;
+      width: 100%;
+      background: var(--gold);
+      color: var(--dark);
+      padding: 1.25rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .pricing-cta:hover {
+      transform: translateY(-2px);
+      background: #e5b964;
+    }
+
+    .pricing-note {
+      margin-top: 1.5rem;
+      font-size: 0.95rem;
+      color: #666;
+    }
+
+    /* FAQ Section */
+    .faq {
+      background: var(--cream);
+      padding: 8rem 2rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .faq .section-title {
+      opacity: 0;
+      transform: translateY(80px);
+      will-change: transform, opacity;
+    }
+
+    .faq-container {
+      max-width: 700px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid #ddd;
+      opacity: 0;
+      transform: translateY(30px);
+      will-change: transform, opacity;
+    }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 1.5rem 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: inherit;
+    }
+
+    .faq-question::after {
+      content: "+";
+      font-size: 1.5rem;
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item.open .faq-question::after {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 200px;
+      padding-bottom: 1.5rem;
+    }
+
+    .faq-answer p {
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* Final CTA - THE CLOSE */
+    .final-cta {
+      background: var(--dark);
+      color: var(--text-light);
+      padding: 8rem 2rem;
+      text-align: center;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .final-cta h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      font-weight: 900;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      transform: translateY(40px);
+      will-change: transform, opacity;
+    }
+
+    .final-cta p {
+      font-size: 1.1rem;
+      color: #888;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      opacity: 0;
+      transform: translateY(30px);
+      will-change: transform, opacity;
+    }
+
+    .final-cta a {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--dark);
+      padding: 1rem 2.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 4px;
+      opacity: 0;
+      transform: translateY(20px);
+      will-change: transform, opacity;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .final-cta a:hover {
+      transform: scale(1.05);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: #666;
+      padding: 3rem 2rem;
+      text-align: center;
+      border-top: 1px solid #222;
+    }
+
+    footer p {
+      font-size: 0.9rem;
+    }
+
+    footer .brand {
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      0% {
+        opacity: 0;
+        transform: translateY(30px);
+        filter: blur(4px);
+      }
+      60% {
+        filter: blur(0);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes slideIn {
+      0% {
+        opacity: 0;
+        transform: translateX(-20px);
+        filter: blur(4px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0);
+        filter: blur(0);
+      }
+    }
+
+    /* GPU acceleration for smoother animations */
+    .hero-headline span,
+    .stat-row,
+    .step,
+    .comparison-col,
+    .number-item,
+    .pricing-card,
+    .faq-item,
+    .crisis-intro h2,
+    .crisis-intro p,
+    .solution h2,
+    .solution-sub,
+    .section-title,
+    .introducing-content,
+    .product-content {
+      will-change: transform, opacity, filter;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav {
+        padding: 1rem 1.5rem;
+      }
+
+      .crisis-sticky {
+        padding: 3rem 1.5rem;
+      }
+
+      .crisis-intro {
+        margin-bottom: 0.75rem;
+      }
+
+      .crisis-intro h2 {
+        font-size: 1.5rem;
+      }
+
+      .crisis-intro p {
+        font-size: 0.9rem;
+      }
+
+      .stats-container {
+        padding: 0 1rem;
+        gap: 0.75rem;
+      }
+
+      .stat-row {
+        gap: 0.3rem;
+      }
+
+      .stat-block {
+        width: 100%;
+        max-width: 150px;
+        height: 55px;
+      }
+
+      .stat-number {
+        font-size: 2rem;
+      }
+
+      .stat-text {
+        font-size: 0.8rem;
+        line-height: 1.3;
+      }
+
+      .step-number {
+        font-size: 0.85rem;
+      }
+
+      .number-value {
+        font-size: 3rem;
+      }
+
+      .comparison-col {
+        padding: 1.5rem;
+      }
+
+      .comparison-col h3 {
+        font-size: 1.25rem;
+      }
+
+      .comparison-col li {
+        font-size: 0.9rem;
+        padding: 0.5rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav id="nav">
+    <a href="#" class="logo">SalesMaster</a>
+    <a href="#pricing" class="nav-cta">Get Access</a>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1 class="hero-headline">
+      <span>Never Freeze</span>
+      <span>On a Sales Call</span>
+      <span class="accent">Again.</span>
+    </h1>
+  </section>
+
+  <!-- Crisis Section -->
+  <section class="crisis" id="crisis">
+    <div class="crisis-sticky">
+      <div class="crisis-intro">
+        <h2>Most salespeople fail.</h2>
+        <p>The data is clear.</p>
+      </div>
+      <div class="stats-container">
+        <div class="stat-row" data-index="0">
+          <div class="stat-block">
+            <span class="stat-number">80%</span>
+          </div>
+          <p class="stat-text">of salespeople give up after just one objection</p>
+        </div>
+        <div class="stat-row" data-index="1">
+          <div class="stat-block orange">
+            <span class="stat-number">92%</span>
+          </div>
+          <p class="stat-text">say they freeze when they don't know what to say next</p>
+        </div>
+        <div class="stat-row" data-index="2">
+          <div class="stat-block gold">
+            <span class="stat-number">1%</span>
+          </div>
+          <p class="stat-text">Only the top 1% consistently close. They're not more talented—they're more prepared.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Text Reveal Section -->
+  <section class="text-reveal" id="text-reveal">
+    <div class="text-reveal-sticky">
+      <p class="reveal-intro">The Solution</p>
+      <p class="reveal-text" id="reveal-text">
+        There's a better way. What if you never had to freeze on a call again? What if you always knew exactly what to say? SalesMaster gives you real-time guidance during live calls. Just type what's happening and get the exact words to close the deal.
+      </p>
+    </div>
+  </section>
+
+  <!-- Introducing Transition - Build up to THE MOMENT -->
+  <section class="introducing" id="introducing">
+    <div class="introducing-sticky">
+      <div class="introducing-content">
+        <p class="intro-label">Introducing</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Reveal - THE MOMENT -->
+  <section class="product-reveal" id="product-reveal">
+    <div class="product-reveal-sticky">
+      <div class="product-reveal-bg" id="product-bg"></div>
+      <div class="product-content">
+        <h2 class="product-title">SalesMaster</h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solution Section -->
+  <section class="solution" id="solution">
+    <div class="solution-sticky">
+      <h2>Never freeze on a<br>sales call again.</h2>
+      <p class="solution-sub">
+        Real-time guidance while you're on the phone. Type what's happening—get exactly what to say next. Built from 500+ deals closed in Hawaii.
+      </p>
+      <p class="solution-tagline">It's like having a sales mentor in your pocket—except this one never sleeps.</p>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="how-it-works-sticky">
+      <h2 class="section-title">How It Works</h2>
+      <div class="steps-container">
+        <div class="step" data-index="0">
+          <div class="step-number">STEP 01</div>
+          <h3>You hit a wall</h3>
+          <p>The seller goes quiet. You're not sure where to take the conversation. The old you would fumble.</p>
+        </div>
+        <div class="step" data-index="1">
+          <div class="step-number">STEP 02</div>
+          <h3>You type what's happening</h3>
+          <p>"Seller is 83, house needs work, how do I uncover motivation?"—just describe your situation in plain English.</p>
+        </div>
+        <div class="step" data-index="2">
+          <div class="step-number">STEP 03</div>
+          <h3>SalesMaster responds instantly</h3>
+          <p>Exact questions to ask. Word for word. Tailored to your situation. Keep going until it's deal time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Difference Section -->
+  <section class="difference" id="difference">
+    <div class="difference-sticky">
+      <h2 class="section-title">This Isn't Another Sales Course</h2>
+      <div class="comparison">
+        <div class="comparison-col" data-index="0">
+          <h3>Generic Sales Training</h3>
+          <ul>
+            <li data-index="0">Study before calls</li>
+            <li data-index="1">Memorize scripts you'll forget</li>
+            <li data-index="2">Learn frameworks you won't use under pressure</li>
+            <li data-index="3">Preparation tool</li>
+          </ul>
+        </div>
+        <div class="comparison-col highlight" data-index="1">
+          <h3>SalesMaster</h3>
+          <ul>
+            <li data-index="0">Use DURING live calls</li>
+            <li data-index="1">Get exact words in the moment</li>
+            <li data-index="2">Real-time adaptation to any situation</li>
+            <li data-index="3">Execution tool</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Numbers Section -->
+  <section class="numbers" id="numbers">
+    <div class="numbers-sticky">
+      <h2 class="section-title">The Numbers</h2>
+      <div class="numbers-grid">
+        <div class="number-item" data-index="0">
+          <div class="number-value" data-count="500" data-suffix="+">0</div>
+          <div class="number-label">Deals closed in Hawaii's competitive market</div>
+        </div>
+        <div class="number-item" data-index="1">
+          <div class="number-value" data-count="3" data-suffix=" Yrs">0</div>
+          <div class="number-label">Of continuous refinement with real sellers</div>
+        </div>
+        <div class="number-item" data-index="2">
+          <div class="number-value no-count">24/7</div>
+          <div class="number-label">Available whenever you need guidance</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section class="pricing" id="pricing">
+    <h2 class="section-title">Simple Pricing</h2>
+    <div class="pricing-card">
+      <h3>SalesMaster Access</h3>
+      <ul class="pricing-features">
+        <li>Real-time call guidance</li>
+        <li>Unlimited conversations</li>
+        <li>Works on any device</li>
+        <li>Cancel anytime</li>
+      </ul>
+      <div class="pricing-options">
+        <div class="price-option" onclick="selectPrice(this)">
+          <span class="price-label">Monthly</span>
+          <span class="price-amount">$49/mo</span>
+        </div>
+        <div class="price-option selected" onclick="selectPrice(this)">
+          <span class="price-label">Annual <span class="price-save">Save $289</span></span>
+          <span class="price-amount">$299/yr</span>
+        </div>
+      </div>
+      <a href="#" class="pricing-cta">Get Access Now</a>
+      <p class="pricing-note">One closed deal pays for 10+ years of SalesMaster.</p>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq">
+    <h2 class="section-title">Questions</h2>
+    <div class="faq-container">
+      <div class="faq-item">
+        <button class="faq-question">Do I need ChatGPT or any other subscription?</button>
+        <div class="faq-answer">
+          <p>Nope. Just SalesMaster access. Works right in your browser—no other subscriptions required.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Can I use it for call review and prep too?</button>
+        <div class="faq-answer">
+          <p>Absolutely. But the magic is using it live during calls. That's where it really shines.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">What if I'm not in real estate?</button>
+        <div class="faq-answer">
+          <p>The principles work for any sales conversation. Real estate is just where it was born and battle-tested.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">What if it doesn't work for me?</button>
+        <div class="faq-answer">
+          <p>Cancel anytime. No questions asked. No hoops to jump through.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="final-cta">
+    <h2>Stop losing deals to better closers.</h2>
+    <p>It's like having a sales mentor in your pocket—except this one has closed 500+ deals and never sleeps.</p>
+    <a href="#pricing">Get SalesMaster → $49/mo</a>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p><span class="brand">SalesMaster</span> — Built in Hawaii. 500+ deals. Now in your pocket.</p>
+  </footer>
+
+  <script>
+    // ============================================
+    // SCROLL-LINKED ANIMATIONS
+    // Elements transform continuously based on scroll position
+    // ============================================
+
+    const nav = document.getElementById('nav');
+
+    // Utility: Calculate scroll progress through a section (0 to 1)
+    // Progress 0 = section just entering viewport
+    // Progress 0.15-0.2 = section is "in view" (sticky content visible)
+    // Progress 1 = section fully scrolled past
+    function getScrollProgress(section, offset = 0) {
+      const rect = section.getBoundingClientRect();
+      const viewportHeight = window.innerHeight;
+      const sectionHeight = section.offsetHeight;
+
+      // When section top hits viewport bottom = 0
+      // When section top hits viewport top = ~0.15 (this is when sticky content is visible)
+      // When section bottom leaves viewport top = 1
+      const scrolled = viewportHeight - rect.top + offset;
+      const totalScroll = sectionHeight + viewportHeight;
+
+      return Math.max(0, Math.min(1, scrolled / totalScroll));
+    }
+
+    // Utility: Ease functions for different feels
+    function easeOutCubic(t) {
+      return 1 - Math.pow(1 - t, 3);
+    }
+
+    function easeOutExpo(t) {
+      return t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+    }
+
+    // Dramatic overshoot for "slam" effect
+    function easeOutBack(t) {
+      const c1 = 1.70158;
+      const c3 = c1 + 1;
+      return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+    }
+
+    // Elastic bounce
+    function easeOutElastic(t) {
+      if (t === 0 || t === 1) return t;
+      return Math.pow(2, -10 * t) * Math.sin((t * 10 - 0.75) * (2 * Math.PI) / 3) + 1;
+    }
+
+    // Utility: Map progress to a range with optional stagger
+    function mapProgress(progress, start, end, staggerIndex = 0, staggerDelay = 0.1, easeFn = easeOutCubic) {
+      const staggeredStart = start + (staggerIndex * staggerDelay);
+      const localProgress = Math.max(0, Math.min(1, (progress - staggeredStart) / (end - staggeredStart)));
+      return easeFn(localProgress);
+    }
+
+    // ============================================
+    // CRISIS SECTION - Stats float up with stagger
+    // ============================================
+    const crisisSection = document.getElementById('crisis');
+    const crisisIntroH2 = crisisSection?.querySelector('.crisis-intro h2');
+    const crisisIntroP = crisisSection?.querySelector('.crisis-intro p');
+    const statRows = crisisSection?.querySelectorAll('.stat-row');
+
+    function animateCrisis() {
+      if (!crisisSection) return;
+
+      const progress = getScrollProgress(crisisSection);
+
+      // Intro title - appears immediately when section enters
+      if (crisisIntroH2) {
+        const introProgress = mapProgress(progress, 0.05, 0.12, 0, 0, easeOutCubic);
+        const yOffset = Math.round(80 * (1 - introProgress));
+        crisisIntroH2.style.opacity = introProgress;
+        crisisIntroH2.style.transform = `translate3d(0, ${yOffset}px, 0)`;
+      }
+
+      if (crisisIntroP) {
+        const pProgress = mapProgress(progress, 0.08, 0.14, 0, 0, easeOutCubic);
+        const yOffset = Math.round(50 * (1 - pProgress));
+        crisisIntroP.style.opacity = pProgress;
+        crisisIntroP.style.transform = `translate3d(0, ${yOffset}px, 0)`;
+      }
+
+      // Stats appear as you scroll through the section
+      statRows?.forEach((row, index) => {
+        const startPoint = 0.12 + (index * 0.1);
+        const endPoint = startPoint + 0.08;
+
+        const rowProgress = mapProgress(progress, startPoint, endPoint, 0, 0, easeOutCubic);
+        const block = row.querySelector('.stat-block');
+        const text = row.querySelector('.stat-text');
+
+        row.style.opacity = rowProgress;
+        const rowScale = 0.9 + 0.1 * rowProgress;
+        const yOffset = Math.round(80 * (1 - rowProgress));
+        row.style.transform = `translate3d(0, ${yOffset}px, 0) scale(${rowScale.toFixed(3)})`;
+
+        if (block) {
+          const blockProgress = mapProgress(progress, startPoint, endPoint + 0.02, 0, 0, easeOutCubic);
+          block.style.opacity = blockProgress;
+          const blockScale = 0.8 + 0.2 * blockProgress;
+          block.style.transform = `scale(${blockScale.toFixed(3)})`;
+
+          if (blockProgress > 0.9) {
+            block.classList.add('landed');
+          } else {
+            block.classList.remove('landed');
+          }
+        }
+
+        if (text) {
+          const textProgress = mapProgress(progress, startPoint + 0.02, endPoint + 0.04, 0, 0, easeOutCubic);
+          const textY = Math.round(30 * (1 - textProgress));
+          text.style.opacity = textProgress;
+          text.style.transform = `translate3d(0, ${textY}px, 0)`;
+        }
+      });
+    }
+
+    // ============================================
+    // SOLUTION SECTION
+    // ============================================
+    const solutionSection = document.getElementById('solution');
+    const solutionH2 = solutionSection?.querySelector('h2');
+    const solutionSub = solutionSection?.querySelector('.solution-sub');
+    const solutionTagline = solutionSection?.querySelector('.solution-tagline');
+
+    function animateSolution() {
+      if (!solutionSection) return;
+
+      const progress = getScrollProgress(solutionSection);
+
+      // Headline appears when you arrive
+      if (solutionH2) {
+        const h2Progress = mapProgress(progress, 0.08, 0.18, 0, 0, easeOutCubic);
+        const yOffset = Math.round(80 * (1 - h2Progress));
+        const scale = 0.9 + 0.1 * h2Progress;
+        solutionH2.style.opacity = Math.min(1, h2Progress * 1.1);
+        solutionH2.style.transform = `translate3d(0, ${yOffset}px, 0) scale(${scale.toFixed(3)})`;
+      }
+
+      // Supporting text follows quickly
+      if (solutionSub) {
+        const subProgress = mapProgress(progress, 0.12, 0.22, 0, 0, easeOutCubic);
+        const yOffset = Math.round(50 * (1 - subProgress));
+        solutionSub.style.opacity = subProgress;
+        solutionSub.style.transform = `translate3d(0, ${yOffset}px, 0)`;
+      }
+
+      if (solutionTagline) {
+        const tagProgress = mapProgress(progress, 0.16, 0.26, 0, 0, easeOutCubic);
+        const yOffset = Math.round(40 * (1 - tagProgress));
+        solutionTagline.style.opacity = tagProgress;
+        solutionTagline.style.transform = `translate3d(0, ${yOffset}px, 0)`;
+      }
+    }
+
+    // ============================================
+    // HOW IT WORKS SECTION - Steps reveal with stagger
+    // ============================================
+    const howSection = document.getElementById('how-it-works');
+    const howTitle = howSection?.querySelector('.section-title');
+    const steps = howSection?.querySelectorAll('.step');
+
+    function animateHowItWorks() {
+      if (!howSection) return;
+
+      const progress = getScrollProgress(howSection);
+
+      // Title appears when section enters
+      if (howTitle) {
+        const titleProgress = mapProgress(progress, 0.06, 0.14, 0, 0, easeOutCubic);
+        const yOffset = Math.round(60 * (1 - titleProgress));
+        howTitle.style.opacity = titleProgress;
+        howTitle.style.transform = `translate3d(0, ${yOffset}px, 0)`;
+      }
+
+      // Steps reveal as you scroll through
+      steps?.forEach((step, index) => {
+        const startPoint = 0.1 + (index * 0.08);
+        const endPoint = startPoint + 0.08;
+
+        const stepProgress = mapProgress(progress, startPoint, endPoint, 0, 0, easeOutCubic);
+        const yOffset = Math.round(60 * (1 - stepProgress));
+        step.style.opacity = stepProgress;
+        step.style.transform = `translate3d(0, ${yOffset}px, 0)`;
+
+        if (stepProgress > 0.85) {
+          step.classList.add('active');
+        } else {
+          step.classList.remove('active');
+        }
+      });
+    }
+
+    // ============================================
+    // DIFFERENCE SECTION - Columns slide in from sides
+    // ============================================
+    const differenceSection = document.getElementById('difference');
+    const diffTitle = differenceSection?.querySelector('.section-title');
+    const comparisonCols = differenceSection?.querySelectorAll('.comparison-col');
+
+    function animateDifference() {
+      if (!differenceSection) return;
+
+      const progress = getScrollProgress(differenceSection);
+
+      // Title appears when section enters
+      if (diffTitle) {
+        const titleProgress = mapProgress(progress, 0.06, 0.14, 0, 0, easeOutCubic);
+        const yOffset = Math.round(60 * (1 - titleProgress));
+        diffTitle.style.opacity = titleProgress;
+        diffTitle.style.transform = `translate3d(0, ${yOffset}px, 0)`;
+      }
+
+      // Columns slide in quickly when you arrive
+      comparisonCols?.forEach((col, index) => {
+        const colProgress = mapProgress(progress, 0.08, 0.18, index, 0.02, easeOutCubic);
+        const direction = index === 0 ? -1 : 1;
+
+        col.style.opacity = colProgress;
+        const xOffset = Math.round(40 * direction * (1 - colProgress));
+        col.style.transform = `translate3d(${xOffset}px, 0, 0)`;
+
+        // List items appear with columns
+        const listItems = col.querySelectorAll('li');
+        listItems.forEach((li, liIndex) => {
+          const liProgress = mapProgress(progress, 0.12 + (liIndex * 0.02), 0.2 + (liIndex * 0.02), 0, 0, easeOutCubic);
+          const liXOffset = Math.round(10 * direction * (1 - liProgress));
+          li.style.opacity = liProgress;
+          li.style.transform = `translate3d(${liXOffset}px, 0, 0)`;
+        });
+      });
+    }
+
+    // ============================================
+    // NUMBERS SECTION - Numbers pop with scale
+    // ============================================
+    const numbersSection = document.getElementById('numbers');
+    const numbersTitle = numbersSection?.querySelector('.section-title');
+    const numberItems = numbersSection?.querySelectorAll('.number-item');
+
+    function animateNumbers() {
+      if (!numbersSection) return;
+
+      const progress = getScrollProgress(numbersSection);
+
+      // Title appears when section enters
+      if (numbersTitle) {
+        const titleProgress = mapProgress(progress, 0.06, 0.14, 0, 0, easeOutCubic);
+        const yOffset = Math.round(60 * (1 - titleProgress));
+        numbersTitle.style.opacity = titleProgress;
+        numbersTitle.style.transform = `translate3d(0, ${yOffset}px, 0)`;
+      }
+
+      // Numbers appear as you scroll
+      numberItems?.forEach((item, index) => {
+        const startPoint = 0.1 + (index * 0.06);
+        const endPoint = startPoint + 0.08;
+
+        const itemProgress = mapProgress(progress, startPoint, endPoint, 0, 0, easeOutCubic);
+        const yOffset = Math.round(40 * (1 - itemProgress));
+        item.style.opacity = itemProgress;
+        item.style.transform = `translate3d(0, ${yOffset}px, 0)`;
+
+        if (itemProgress > 0.85) {
+          item.classList.add('active');
+        } else {
+          item.classList.remove('active');
+        }
+      });
+    }
+
+    // ============================================
+    // TEXT REVEAL SECTION - Words highlight based on scroll
+    // ============================================
+    const revealText = document.getElementById('reveal-text');
+    const textRevealSection = document.getElementById('text-reveal');
+    let wordElements = [];
+
+    if (revealText && textRevealSection) {
+      const text = revealText.textContent.trim();
+      const words = text.split(/\s+/);
+      // Highlight key powerful words
+      const highlightWords = ['never', 'freeze', 'always', 'exactly', 'SalesMaster', 'real-time', 'close'];
+      revealText.innerHTML = words.map(word => {
+        const isHighlight = highlightWords.some(hw => word.toLowerCase().includes(hw.toLowerCase()));
+        return `<span class="word${isHighlight ? ' highlight' : ''}">${word}</span>`;
+      }).join(' ');
+      wordElements = revealText.querySelectorAll('.word');
+    }
+
+    function animateTextReveal() {
+      if (!textRevealSection || wordElements.length === 0) return;
+
+      const progress = getScrollProgress(textRevealSection);
+
+      // Words start revealing once you're IN the section (progress > 0.1)
+      // and complete by the time you're 60% through
+      const revealStart = 0.12;
+      const revealEnd = 0.55;
+
+      // Map progress to word reveal
+      const revealProgress = Math.max(0, Math.min(1, (progress - revealStart) / (revealEnd - revealStart)));
+      const activeWordCount = Math.floor(revealProgress * wordElements.length);
+
+      wordElements.forEach((word, index) => {
+        if (index < activeWordCount) {
+          word.classList.add('active');
+        } else {
+          word.classList.remove('active');
+        }
+      });
+    }
+
+    // ============================================
+    // INTRODUCING & PRODUCT REVEAL SECTIONS
+    // Dramatic: dark → SalesMaster appears → background transitions to light
+    // ============================================
+    const introducingSection = document.getElementById('introducing');
+    const introContent = introducingSection?.querySelector('.introducing-content');
+    const introLabel = introducingSection?.querySelector('.intro-label');
+
+    const productSection = document.getElementById('product-reveal');
+    const productContent = productSection?.querySelector('.product-content');
+    const productTitle = productSection?.querySelector('.product-title');
+    const productBg = document.getElementById('product-bg');
+
+    // Simple linear interpolation - smoother than easing for scroll
+    function lerp(start, end, t) {
+      return start + (end - start) * Math.max(0, Math.min(1, t));
+    }
+
+    function animateIntroducing() {
+      if (!introducingSection) return;
+
+      const progress = getScrollProgress(introducingSection);
+
+      if (introLabel) {
+        // Use CSS transitions for butter-smooth feel
+        const showIntro = progress > 0.1 && progress < 0.7;
+        const fadeOut = progress > 0.6;
+
+        if (showIntro && !fadeOut) {
+          introLabel.style.opacity = '1';
+          introLabel.style.transform = 'translate3d(0, 0, 0) scale(1)';
+          introLabel.classList.add('active');
+        } else if (fadeOut) {
+          introLabel.style.opacity = '0';
+          introLabel.style.transform = 'translate3d(0, -40px, 0) scale(1)';
+          introLabel.classList.remove('active');
+        } else {
+          introLabel.style.opacity = '0';
+          introLabel.style.transform = 'translate3d(0, 40px, 0) scale(0.95)';
+          introLabel.classList.remove('active');
+        }
+      }
+    }
+
+    function animateProductReveal() {
+      if (!productSection) return;
+
+      const progress = getScrollProgress(productSection);
+
+      // BUTTER SMOOTH REVEAL using CSS transitions
+      // JavaScript sets target states, CSS handles the smooth interpolation
+      // Phase 1: Text fades in (progress 0.06+)
+      // Phase 2: Light bursts when text is visible (progress 0.14+)
+      // Phase 3: Underline grows (progress 0.22+)
+
+      if (productContent && productTitle) {
+        // Text visibility - use CSS transition for smoothness
+        const showText = progress > 0.06;
+        productContent.style.opacity = showText ? '1' : '0';
+        productContent.style.transform = showText
+          ? 'translate3d(0, 0, 0) scale(1)'
+          : 'translate3d(0, 20px, 0) scale(0.95)';
+
+        // Glow effect while text is visible but before light burst
+        const showGlow = progress > 0.08 && progress < 0.18;
+        if (showGlow) {
+          productTitle.classList.add('glowing');
+        } else {
+          productTitle.classList.remove('glowing');
+        }
+
+        // LIGHT BURST - triggered when text is fully visible
+        // CSS transition handles the smooth fade
+        const lightBurst = progress > 0.14;
+        if (productBg) {
+          productBg.style.opacity = lightBurst ? '1' : '0';
+        }
+
+        // Text color - CSS transition handles smooth color change
+        productTitle.style.color = lightBurst ? 'var(--text-dark)' : 'var(--text-light)';
+
+        // Gold underline grows smoothly after reveal
+        const underlineProgress = Math.max(0, Math.min(1, (progress - 0.22) / 0.12));
+        const underlineWidth = Math.round(underlineProgress * 60);
+        productTitle.style.setProperty('--underline-width', `${underlineWidth}%`);
+      }
+    }
+
+    // ============================================
+    // PRICING, FAQ, FINAL CTA - Simple scroll triggers
+    // ============================================
+    const pricingSection = document.getElementById('pricing');
+    const pricingCard = pricingSection?.querySelector('.pricing-card');
+    const pricingTitle = pricingSection?.querySelector('.section-title');
+    const pricingFeatures = pricingSection?.querySelectorAll('.pricing-features li');
+
+    function animatePricing() {
+      if (!pricingSection) return;
+
+      const progress = getScrollProgress(pricingSection);
+
+      // Title appears immediately when section enters
+      if (pricingTitle) {
+        const titleProgress = mapProgress(progress, 0.05, 0.12, 0, 0, easeOutCubic);
+        const yOffset = Math.round(50 * (1 - titleProgress));
+        pricingTitle.style.opacity = titleProgress;
+        pricingTitle.style.transform = `translate3d(0, ${yOffset}px, 0)`;
+      }
+
+      // Card appears right after
+      if (pricingCard) {
+        const cardProgress = mapProgress(progress, 0.08, 0.16, 0, 0, easeOutCubic);
+        const yOffset = Math.round(40 * (1 - cardProgress));
+        pricingCard.style.opacity = Math.min(1, cardProgress * 1.1);
+        pricingCard.style.transform = `translate3d(0, ${yOffset}px, 0)`;
+      }
+
+      // Features appear quickly with the card
+      pricingFeatures?.forEach((li, index) => {
+        const liProgress = mapProgress(progress, 0.1 + (index * 0.02), 0.18 + (index * 0.02), 0, 0, easeOutCubic);
+        const xOffset = Math.round(-15 * (1 - liProgress));
+        li.style.opacity = liProgress;
+        li.style.transform = `translate3d(${xOffset}px, 0, 0)`;
+      });
+    }
+
+    const faqSection = document.querySelector('.faq');
+    const faqTitle = faqSection?.querySelector('.section-title');
+    const faqItems = faqSection?.querySelectorAll('.faq-item');
+
+    function animateFaq() {
+      if (!faqSection) return;
+
+      const progress = getScrollProgress(faqSection);
+
+      // Title appears when section enters
+      if (faqTitle) {
+        const titleProgress = mapProgress(progress, 0.05, 0.12, 0, 0, easeOutCubic);
+        const yOffset = Math.round(50 * (1 - titleProgress));
+        faqTitle.style.opacity = titleProgress;
+        faqTitle.style.transform = `translate3d(0, ${yOffset}px, 0)`;
+      }
+
+      // FAQ items appear quickly
+      faqItems?.forEach((item, index) => {
+        const itemProgress = mapProgress(progress, 0.08 + (index * 0.03), 0.16 + (index * 0.03), 0, 0, easeOutCubic);
+        const yOffset = Math.round(30 * (1 - itemProgress));
+        item.style.opacity = itemProgress;
+        item.style.transform = `translate3d(0, ${yOffset}px, 0)`;
+      });
+    }
+
+    const finalCtaSection = document.querySelector('.final-cta');
+    const finalH2 = finalCtaSection?.querySelector('h2');
+    const finalP = finalCtaSection?.querySelector('p');
+    const finalA = finalCtaSection?.querySelector('a');
+
+    function animateFinalCta() {
+      if (!finalCtaSection) return;
+
+      const progress = getScrollProgress(finalCtaSection);
+
+      // Headline appears when section enters
+      if (finalH2) {
+        const h2Progress = mapProgress(progress, 0.05, 0.14, 0, 0, easeOutCubic);
+        const yOffset = Math.round(60 * (1 - h2Progress));
+        finalH2.style.opacity = Math.min(1, h2Progress * 1.1);
+        finalH2.style.transform = `translate3d(0, ${yOffset}px, 0)`;
+      }
+
+      // Supporting text follows
+      if (finalP) {
+        const pProgress = mapProgress(progress, 0.08, 0.16, 0, 0, easeOutCubic);
+        const yOffset = Math.round(40 * (1 - pProgress));
+        finalP.style.opacity = pProgress;
+        finalP.style.transform = `translate3d(0, ${yOffset}px, 0)`;
+      }
+
+      // CTA button appears
+      if (finalA) {
+        const aProgress = mapProgress(progress, 0.12, 0.2, 0, 0, easeOutCubic);
+        const yOffset = Math.round(30 * (1 - aProgress));
+        finalA.style.opacity = aProgress;
+        finalA.style.transform = `translate3d(0, ${yOffset}px, 0)`;
+      }
+    }
+
+    // ============================================
+    // MAIN SCROLL HANDLER
+    // ============================================
+    let ticking = false;
+
+    function onScroll() {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          // Nav state
+          if (window.scrollY > 50) {
+            nav.classList.add('scrolled');
+          } else {
+            nav.classList.remove('scrolled');
+          }
+
+          // Dark section detection for nav
+          // Product reveal starts dark, transitions to light
+          const darkSections = document.querySelectorAll('.crisis, .text-reveal, .introducing, .difference, .pricing, .final-cta');
+          let inDarkSection = false;
+          darkSections.forEach(section => {
+            const rect = section.getBoundingClientRect();
+            if (rect.top < 80 && rect.bottom > 80) {
+              inDarkSection = true;
+            }
+          });
+
+          // Check product-reveal separately - dark until background bursts to light
+          if (productSection && productBg) {
+            const rect = productSection.getBoundingClientRect();
+            if (rect.top < 80 && rect.bottom > 80) {
+              const bgOpacity = parseFloat(productBg.style.opacity) || 0;
+              // Nav switches when background is 70%+ light (after the burst)
+              if (bgOpacity < 0.7) {
+                inDarkSection = true;
+              }
+            }
+          }
+
+          if (inDarkSection) {
+            nav.classList.add('dark');
+          } else {
+            nav.classList.remove('dark');
+          }
+
+          // Run all scroll-linked animations
+          animateCrisis();
+          animateTextReveal();
+          animateIntroducing();
+          animateProductReveal();
+          animateSolution();
+          animateHowItWorks();
+          animateDifference();
+          animateNumbers();
+          animatePricing();
+          animateFaq();
+          animateFinalCta();
+
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Initial call to set positions
+    onScroll();
+
+    // ============================================
+    // FAQ ACCORDION
+    // ============================================
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', () => {
+        const item = button.parentElement;
+        const isOpen = item.classList.contains('open');
+
+        document.querySelectorAll('.faq-item').forEach(faq => {
+          faq.classList.remove('open');
+        });
+
+        if (!isOpen) {
+          item.classList.add('open');
+        }
+      });
+    });
+
+    // ============================================
+    // PRICING SELECTION
+    // ============================================
+    function selectPrice(el) {
+      document.querySelectorAll('.price-option').forEach(opt => {
+        opt.classList.remove('selected');
+      });
+      el.classList.add('selected');
+    }
+
+    // ============================================
+    // ANIMATED NUMBER COUNTERS
+    // Numbers count up when section scrolls into view
+    // ============================================
+    function animateCounter(element, target, suffix, duration = 2000) {
+      let startTime = null;
+      const startValue = 0;
+
+      function updateCounter(currentTime) {
+        if (!startTime) startTime = currentTime;
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+
+        // Ease out cubic for smooth deceleration
+        const easedProgress = 1 - Math.pow(1 - progress, 3);
+        const currentValue = Math.floor(startValue + (target - startValue) * easedProgress);
+
+        element.textContent = currentValue + suffix;
+
+        if (progress < 1) {
+          requestAnimationFrame(updateCounter);
+        }
+      }
+
+      requestAnimationFrame(updateCounter);
+    }
+
+    // IntersectionObserver to trigger counters when visible
+    const counterElements = document.querySelectorAll('.number-value[data-count]');
+    let countersAnimated = false;
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !countersAnimated) {
+          countersAnimated = true;
+
+          counterElements.forEach((counter, index) => {
+            const target = parseInt(counter.dataset.count, 10);
+            const suffix = counter.dataset.suffix || '';
+
+            // Stagger the animations slightly
+            setTimeout(() => {
+              animateCounter(counter, target, suffix, 1800);
+            }, index * 200);
+          });
+
+          // Disconnect observer after animation
+          counterObserver.disconnect();
+        }
+      });
+    }, {
+      threshold: 0.2,
+      rootMargin: '0px'
+    });
+
+    // Observe the numbers section (numbersSection already defined above)
+    if (numbersSection) {
+      counterObserver.observe(numbersSection);
+    }
+  </script>
+</body>
+</html>
