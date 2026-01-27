@@ -1131,7 +1131,7 @@
   <!-- Navigation -->
   <nav id="nav">
     <a href="#" class="logo">SalesMaster</a>
-    <a href="https://buy.stripe.com/9B6aEWceh3Cq1Yz9Arb7y01" class="nav-cta">Get Access</a>
+    <a href="#" class="nav-cta" onclick="startCheckout('annual'); return false;">Get Access</a>
   </nav>
 
   <!-- Hero -->
@@ -1306,7 +1306,7 @@
           <span class="price-amount">$299/yr</span>
         </div>
       </div>
-      <a href="https://buy.stripe.com/9B6aEWceh3Cq1Yz9Arb7y01" class="pricing-cta" id="pricing-cta-btn">Get Access Now</a>
+      <a href="#" class="pricing-cta" id="pricing-cta-btn" onclick="startCheckout(selectedPlan); return false;">Get Access Now</a>
       <p class="pricing-note">One closed deal pays for years of SalesMaster.</p>
     </div>
   </section>
@@ -1316,9 +1316,9 @@
     <h2 class="section-title">Questions</h2>
     <div class="faq-container">
       <div class="faq-item">
-        <button class="faq-question">Do I need ChatGPT Plus or any paid subscription?</button>
+        <button class="faq-question">Do I need ChatGPT Plus or any other subscription?</button>
         <div class="faq-answer">
-          <p>No. SalesMaster works with a free ChatGPT account. Just sign up for ChatGPT (free), then log in to SalesMaster and start using it.</p>
+          <p>No. SalesMaster is fully self-contained. You get instant access after purchase — no ChatGPT account needed. Just open your personal link and start coaching.</p>
         </div>
       </div>
       <div class="faq-item">
@@ -1334,9 +1334,9 @@
         </div>
       </div>
       <div class="faq-item">
-        <button class="faq-question">Do I need to verify my email every time?</button>
+        <button class="faq-question">How do I access SalesMaster after purchase?</button>
         <div class="faq-answer">
-          <p>Only when starting a new conversation. Once verified in a chat, you can use SalesMaster unlimited times in that thread. Pro tip: Bookmark your active chat and keep using it throughout your workday.</p>
+          <p>You'll get a personal access link instantly after checkout and via email. Bookmark it — that's your key. It works on any device, anytime.</p>
         </div>
       </div>
       <div class="faq-item">
@@ -1352,7 +1352,7 @@
   <section class="final-cta">
     <h2>Stop losing deals to hesitation.</h2>
     <p>Get the exact words to say—live, on the call, when it matters most.</p>
-    <a href="https://buy.stripe.com/9B6aEWceh3Cq1Yz9Arb7y01">Get SalesMaster → $299/yr</a>
+    <a href="#" onclick="startCheckout('annual'); return false;">Get SalesMaster → $299/yr</a>
   </section>
 
   <!-- Footer -->
@@ -1951,21 +1951,29 @@
     // ============================================
     // PRICING SELECTION
     // ============================================
-    const pricingLinks = {
-      monthly: 'https://buy.stripe.com/9B6eVc1zD7SGcDd7sjb7y00',
-      annual: 'https://buy.stripe.com/9B6aEWceh3Cq1Yz9Arb7y01'
-    };
+    let selectedPlan = 'annual';
 
     function selectPrice(el, plan) {
       document.querySelectorAll('.price-option').forEach(opt => {
         opt.classList.remove('selected');
       });
       el.classList.add('selected');
+      selectedPlan = plan;
+    }
 
-      // Update the pricing CTA button link
-      const ctaBtn = document.getElementById('pricing-cta-btn');
-      if (ctaBtn && pricingLinks[plan]) {
-        ctaBtn.href = pricingLinks[plan];
+    async function startCheckout(plan) {
+      try {
+        const res = await fetch('/api/create-checkout', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ plan: plan || 'annual' }),
+        });
+        const data = await res.json();
+        if (data.url) {
+          window.location.href = data.url;
+        }
+      } catch (err) {
+        console.error('Checkout error:', err);
       }
     }
 

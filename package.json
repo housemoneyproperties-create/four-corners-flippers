@@ -1,0 +1,12 @@
+{
+  "name": "salesmaster",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "stripe": "^17.4.0",
+    "openai": "^4.77.0",
+    "@supabase/supabase-js": "^2.47.0",
+    "resend": "^4.1.0",
+    "micro": "^10.0.1"
+  }
+}
