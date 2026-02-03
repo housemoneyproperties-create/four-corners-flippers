@@ -35,10 +35,9 @@ async function handler(req, res) {
           .upsert({
             email,
             stripe_customer_id: session.customer,
-            subscription_id: session.subscription,
             subscription_status: 'active',
             access_token: accessToken,
-            plan: session.metadata?.plan || 'annual',
+            plan: 'lifetime',
             updated_at: new Date().toISOString(),
           }, { onConflict: 'email' });
 
@@ -48,46 +47,31 @@ async function handler(req, res) {
         }
 
         await resend.emails.send({
-          from: process.env.EMAIL_FROM || 'SalesMaster <noreply@yourdomain.com>',
+          from: process.env.EMAIL_FROM || 'Four Corners Flippers <noreply@yourdomain.com>',
           to: email,
-          subject: 'Your SalesMaster Access',
+          subject: 'Welcome to Four Corners Flippers',
           html: `
             <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 500px; margin: 0 auto; padding: 40px 20px;">
-              <h1 style="color: #0a0a0a; font-size: 24px;">Welcome to SalesMaster</h1>
-              <p style="color: #333; line-height: 1.6;">Your AI sales coach is ready. Access it anytime with your personal link:</p>
+              <h1 style="color: #0a0a0a; font-size: 24px;">Welcome to Four Corners Flippers!</h1>
+              <p style="color: #333; line-height: 1.6;">You're in. Your AI mentor is ready to help you build wealth through real estate in the Four Corners.</p>
+              <p style="color: #333; line-height: 1.6;">Access your membership anytime with your personal link:</p>
               <a href="${process.env.BASE_URL}/chat?token=${accessToken}"
                  style="display: inline-block; background: #D4A853; color: #0a0a0a; padding: 14px 28px; text-decoration: none; font-weight: 600; border-radius: 4px; margin: 20px 0;">
-                Open SalesMaster
+                Access Your Membership
               </a>
-              <p style="color: #666; font-size: 14px;">Bookmark this link. It's your personal access key — don't share it.</p>
+              <p style="color: #666; font-size: 14px;">Bookmark this link — it's your personal access key.</p>
+              <hr style="border: none; border-top: 1px solid #eee; margin: 30px 0;">
+              <p style="color: #333; line-height: 1.6;"><strong>What's next?</strong></p>
+              <ul style="color: #333; line-height: 1.8;">
+                <li>Ask your AI mentor anything about real estate investing</li>
+                <li>Join the community and introduce yourself</li>
+                <li>Check the calendar for upcoming live calls</li>
+              </ul>
+              <p style="color: #666; font-size: 14px; margin-top: 30px;">Questions? Just reply to this email.</p>
             </div>
           `,
         });
 
-        break;
-      }
-
-      case 'customer.subscription.updated': {
-        const sub = event.data.object;
-        await supabase
-          .from('users')
-          .update({
-            subscription_status: sub.status,
-            updated_at: new Date().toISOString(),
-          })
-          .eq('subscription_id', sub.id);
-        break;
-      }
-
-      case 'customer.subscription.deleted': {
-        const sub = event.data.object;
-        await supabase
-          .from('users')
-          .update({
-            subscription_status: 'canceled',
-            updated_at: new Date().toISOString(),
-          })
-          .eq('subscription_id', sub.id);
         break;
       }
     }

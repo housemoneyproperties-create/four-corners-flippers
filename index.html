@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SalesMaster - Real-Time Sales Coaching When You Need It Most</title>
+  <title>Four Corners Flippers - Real Estate Investing Mentorship for Farmington NM</title>
+  <meta name="description" content="Learn real estate investing from someone who's done 500+ deals. AI mentor, community, and live coaching for the Four Corners region.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -420,10 +421,10 @@
 
     .product-title {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(3.5rem, 14vw, 10rem);
+      font-size: clamp(2.5rem, 10vw, 7rem);
       font-weight: 900;
       color: var(--text-light);
-      line-height: 1;
+      line-height: 1.1;
       letter-spacing: -0.03em;
       position: relative;
       /* Smooth color transition */
@@ -802,49 +803,21 @@
       color: var(--gold);
     }
 
-    .pricing-options {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      margin-bottom: 2rem;
+    .pricing-price {
+      margin-bottom: 1.5rem;
     }
 
-    .price-option {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1rem;
-      background: #1a1a1a;
-      cursor: pointer;
-      transition: background 0.3s ease, transform 0.3s ease;
-    }
-
-    .price-option:hover {
-      transform: translateX(5px);
-    }
-
-    .price-option:hover {
-      background: #222;
-    }
-
-    .price-option.selected {
-      background: var(--gold);
-      color: var(--dark);
-    }
-
-    .price-amount {
+    .pricing-amount {
       font-family: 'Playfair Display', serif;
-      font-size: 1.5rem;
-      font-weight: 700;
-    }
-
-    .price-save {
-      font-size: 0.85rem;
+      font-size: 3.5rem;
+      font-weight: 900;
       color: var(--gold);
     }
 
-    .price-option.selected .price-save {
-      color: var(--dark);
+    .pricing-term {
+      font-size: 1.1rem;
+      color: #666;
+      margin-top: 0.5rem;
     }
 
     .pricing-cta {
@@ -857,6 +830,9 @@
       font-weight: 600;
       text-decoration: none;
       transition: transform 0.2s ease, background 0.2s ease;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
     }
 
     .pricing-cta:hover {
@@ -1130,16 +1106,16 @@
 <body>
   <!-- Navigation -->
   <nav id="nav">
-    <a href="#" class="logo">SalesMaster</a>
-    <a href="#" class="nav-cta" onclick="startCheckout('annual'); return false;">Get Access</a>
+    <a href="#" class="logo">Four Corners Flippers</a>
+    <a href="#pricing" class="nav-cta">Join Now</a>
   </nav>
 
   <!-- Hero -->
   <section class="hero">
     <h1 class="hero-headline">
-      <span>Real-Time Sales Coaching</span>
-      <span>When You Need It</span>
-      <span class="accent">Most.</span>
+      <span>Build Wealth Through</span>
+      <span>Real Estate In The</span>
+      <span class="accent">Four Corners.</span>
     </h1>
   </section>
 
@@ -1147,27 +1123,27 @@
   <section class="crisis" id="crisis">
     <div class="crisis-sticky">
       <div class="crisis-intro">
-        <h2>Sales calls are won or lost in seconds.</h2>
-        <p>And most people aren't ready.</p>
+        <h2>Most aspiring investors never close their first deal.</h2>
+        <p>Here's why they stay stuck.</p>
       </div>
       <div class="stats-container">
         <div class="stat-row" data-index="0">
           <div class="stat-block">
-            <span class="stat-number" style="font-size: 1.2rem;">The Freeze</span>
+            <span class="stat-number" style="font-size: 1.2rem;">Overload</span>
           </div>
-          <p class="stat-text">Most salespeople lose deals the moment they don't know what to say next.</p>
+          <p class="stat-text">YouTube, podcasts, courses—endless content, zero clarity. You watch but never act.</p>
         </div>
         <div class="stat-row" data-index="1">
           <div class="stat-block orange">
-            <span class="stat-number" style="font-size: 1.2rem;">The Gap</span>
+            <span class="stat-number" style="font-size: 1.2rem;">Alone</span>
           </div>
-          <p class="stat-text">Training teaches you what to do. It doesn't help when you're on the phone and your mind goes blank.</p>
+          <p class="stat-text">No mentor. No network. No one to call when you find a deal and don't know what to do next.</p>
         </div>
         <div class="stat-row" data-index="2">
           <div class="stat-block gold">
-            <span class="stat-number" style="font-size: 1.2rem;">The Edge</span>
+            <span class="stat-number" style="font-size: 1.2rem;">Fear</span>
           </div>
-          <p class="stat-text">Top closers aren't more talented. They just never run out of words.</p>
+          <p class="stat-text">Scared of making a $50K mistake. So you wait. And watch others get started instead.</p>
         </div>
       </div>
     </div>
@@ -1178,7 +1154,7 @@
     <div class="text-reveal-sticky">
       <p class="reveal-intro">A Different Approach</p>
       <p class="reveal-text" id="reveal-text">
-        What if you never had to guess what to say again? Not after the call. Not in training. In the moment. Built from hundreds of real deals. Designed for the second things get uncomfortable.
+        What if you had a mentor who's done 500+ deals? Not another course you watch alone. A community of local investors. An AI mentor available 24/7. And someone who's bringing real experience back home to Farmington.
       </p>
     </div>
   </section>
@@ -1197,7 +1173,7 @@
     <div class="product-reveal-sticky">
       <div class="product-reveal-bg" id="product-bg"></div>
       <div class="product-content">
-        <h2 class="product-title">SalesMaster</h2>
+        <h2 class="product-title">Four Corners<br>Flippers</h2>
       </div>
     </div>
   </section>
@@ -1205,11 +1181,11 @@
   <!-- Solution Section -->
   <section class="solution" id="solution">
     <div class="solution-sticky">
-      <h2>Your sales coach,<br>live on every call.</h2>
+      <h2>Your real estate mentor,<br>available 24/7.</h2>
       <p class="solution-sub">
-        Type what's happening. Get the exact words to say next.<br><br>Built from 500+ closed deals. Real objections. Real negotiations. Real results.
+        Ask questions. Analyze deals. Get guidance from AI trained on 500+ closed deals.<br><br>Built by an investor from Farmington who moved to Hawaii, closed hundreds of deals, and is bringing that knowledge back home.
       </p>
-      <p class="solution-tagline">For high-stakes closers who can't afford to freeze.</p>
+      <p class="solution-tagline">For beginners and experienced investors ready to build real wealth.</p>
     </div>
   </section>
 
@@ -1220,18 +1196,18 @@
       <div class="steps-container">
         <div class="step" data-index="0">
           <div class="step-number">STEP 01</div>
-          <h3>You hit a wall</h3>
-          <p>The seller hesitates. You're not sure where to take the conversation. The old you would fumble.</p>
+          <h3>Join & Get Instant Access</h3>
+          <p>One payment, lifetime access. You're in the community immediately—no waiting, no drip content.</p>
         </div>
         <div class="step" data-index="1">
           <div class="step-number">STEP 02</div>
-          <h3>You type what's happening</h3>
-          <p>"Seller is 76, house needs work, says they need to think about it." Plain English. No formatting.</p>
+          <h3>Ask Your AI Mentor Anything</h3>
+          <p>Deal analysis, seller scripts, offer strategies, comps—get answers instantly, not next week.</p>
         </div>
         <div class="step" data-index="2">
           <div class="step-number">STEP 03</div>
-          <h3>You get the exact words</h3>
-          <p>Word-for-word responses. Tailored to your situation. Use them live, on the call, right now.</p>
+          <h3>Connect, Learn, Close Deals</h3>
+          <p>Join the community. Attend live calls. Find partners. Build your network in the Four Corners.</p>
         </div>
       </div>
     </div>
@@ -1240,24 +1216,24 @@
   <!-- Difference Section -->
   <section class="difference" id="difference">
     <div class="difference-sticky">
-      <h2 class="section-title">This Isn't a Course. It's a Closer.</h2>
+      <h2 class="section-title">This Isn't Another Course. It's a Community.</h2>
       <div class="comparison">
         <div class="comparison-col" data-index="0">
-          <h3>Traditional Sales Training</h3>
+          <h3>Traditional RE "Education"</h3>
           <ul>
-            <li data-index="0">Learn before calls</li>
-            <li data-index="1">Memorize scripts you'll forget under pressure</li>
-            <li data-index="2">Hope you remember the right framework</li>
-            <li data-index="3">Left alone when it matters most</li>
+            <li data-index="0">Watch videos alone at home</li>
+            <li data-index="1">Generic content, not local</li>
+            <li data-index="2">No support when you have questions</li>
+            <li data-index="3">$5K-$20K guru programs</li>
           </ul>
         </div>
         <div class="comparison-col highlight" data-index="1">
-          <h3>SalesMaster</h3>
+          <h3>Four Corners Flippers</h3>
           <ul>
-            <li data-index="0">Use during live calls</li>
-            <li data-index="1">Get exact words in the moment</li>
-            <li data-index="2">Adapts to any situation in real time</li>
-            <li data-index="3">A coach that's always on</li>
+            <li data-index="0">AI mentor answers questions 24/7</li>
+            <li data-index="1">Built for the Four Corners market</li>
+            <li data-index="2">Community + live weekly calls</li>
+            <li data-index="3">$997 one-time, lifetime access</li>
           </ul>
         </div>
       </div>
@@ -1267,19 +1243,19 @@
   <!-- Numbers Section -->
   <section class="numbers" id="numbers">
     <div class="numbers-sticky">
-      <h2 class="section-title">Built From Real Deals</h2>
+      <h2 class="section-title">Built From Real Experience</h2>
       <div class="numbers-grid">
         <div class="number-item" data-index="0">
           <div class="number-value" data-count="500" data-suffix="+">0</div>
-          <div class="number-label">Deals closed. Real objections handled.</div>
+          <div class="number-label">Deals closed by founder in Hawaii</div>
         </div>
         <div class="number-item" data-index="1">
-          <div class="number-value no-count">Tested</div>
-          <div class="number-label">Used on live calls before release</div>
+          <div class="number-value no-count">3 Yrs</div>
+          <div class="number-label">Full-time investing experience</div>
         </div>
         <div class="number-item" data-index="2">
           <div class="number-value no-count">24/7</div>
-          <div class="number-label">Available whenever you're on a call</div>
+          <div class="number-label">AI mentor access, anytime</div>
         </div>
       </div>
     </div>
@@ -1287,27 +1263,23 @@
 
   <!-- Pricing Section -->
   <section class="pricing" id="pricing">
-    <h2 class="section-title">Simple Pricing</h2>
+    <h2 class="section-title">One Price. Lifetime Access.</h2>
     <div class="pricing-card">
-      <h3>SalesMaster Access</h3>
+      <h3>Four Corners Flippers Membership</h3>
       <ul class="pricing-features">
-        <li>Real-time guidance on live calls</li>
-        <li>Unlimited conversations</li>
-        <li>Works on any device</li>
-        <li>Cancel anytime</li>
+        <li>24/7 AI mentor trained on 500+ deals</li>
+        <li>Private community access</li>
+        <li>Weekly live coaching calls</li>
+        <li>Deal analysis templates & resources</li>
+        <li>Local Four Corners market insights</li>
+        <li>Lifetime access—pay once, learn forever</li>
       </ul>
-      <div class="pricing-options">
-        <div class="price-option" onclick="selectPrice(this, 'monthly')" data-plan="monthly">
-          <span class="price-label">Monthly</span>
-          <span class="price-amount">$49/mo</span>
-        </div>
-        <div class="price-option selected" onclick="selectPrice(this, 'annual')" data-plan="annual">
-          <span class="price-label">Annual <span class="price-save">Save $289</span></span>
-          <span class="price-amount">$299/yr</span>
-        </div>
+      <div class="pricing-price">
+        <div class="pricing-amount">$997</div>
+        <div class="pricing-term">One-time payment. Lifetime access.</div>
       </div>
-      <a href="#" class="pricing-cta" id="pricing-cta-btn" onclick="startCheckout(selectedPlan); return false;">Get Access Now</a>
-      <p class="pricing-note">One closed deal pays for years of SalesMaster.</p>
+      <button class="pricing-cta" onclick="startCheckout()">Join Four Corners Flippers</button>
+      <p class="pricing-note">One deal pays for this 10x over. Most members never stop.</p>
     </div>
   </section>
 
@@ -1316,33 +1288,33 @@
     <h2 class="section-title">Questions</h2>
     <div class="faq-container">
       <div class="faq-item">
-        <button class="faq-question">Do I need ChatGPT Plus or any other subscription?</button>
+        <button class="faq-question">I'm a complete beginner. Is this for me?</button>
         <div class="faq-answer">
-          <p>No. SalesMaster is fully self-contained. You get instant access after purchase — no ChatGPT account needed. Just open your personal link and start coaching.</p>
+          <p>Absolutely. The AI mentor is patient and explains everything from the basics. Many members start with zero experience and close their first deal within months.</p>
         </div>
       </div>
       <div class="faq-item">
-        <button class="faq-question">Can I use it for call prep and review too?</button>
+        <button class="faq-question">What's the AI mentor? Do I need ChatGPT?</button>
         <div class="faq-answer">
-          <p>Yes. But the real power is using it live, during the call. That's where deals are won.</p>
+          <p>No other subscriptions needed. The AI mentor is built into your membership—trained specifically on real estate investing, deal analysis, seller conversations, and more. Just log in and ask.</p>
         </div>
       </div>
       <div class="faq-item">
-        <button class="faq-question">What if I'm not in real estate?</button>
+        <button class="faq-question">Is this only for Farmington/Four Corners?</button>
         <div class="faq-answer">
-          <p>SalesMaster works for any high-stakes sales conversation. Real estate is where it was built and battle-tested.</p>
+          <p>The community and live calls focus on the Four Corners region, but the AI mentor and strategies work anywhere. If you're investing locally, you'll get the most value from the community aspect.</p>
         </div>
       </div>
       <div class="faq-item">
-        <button class="faq-question">How do I access SalesMaster after purchase?</button>
+        <button class="faq-question">What kind of real estate does this cover?</button>
         <div class="faq-answer">
-          <p>You'll get a personal access link instantly after checkout and via email. Bookmark it — that's your key. It works on any device, anytime.</p>
+          <p>Wholesaling, fix-and-flip, rentals, creative finance, subject-to deals—the full spectrum. The AI mentor can help with any strategy based on your goals and deal situation.</p>
         </div>
       </div>
       <div class="faq-item">
-        <button class="faq-question">What if it doesn't work for me?</button>
+        <button class="faq-question">What if it's not for me?</button>
         <div class="faq-answer">
-          <p>Cancel anytime. No questions. No hoops.</p>
+          <p>Try it out. If it's not a fit, reach out within 30 days and we'll make it right.</p>
         </div>
       </div>
     </div>
@@ -1350,14 +1322,14 @@
 
   <!-- Final CTA -->
   <section class="final-cta">
-    <h2>Stop losing deals to hesitation.</h2>
-    <p>Get the exact words to say—live, on the call, when it matters most.</p>
-    <a href="#" onclick="startCheckout('annual'); return false;">Get SalesMaster → $299/yr</a>
+    <h2>Stop watching from the sidelines.</h2>
+    <p>Join the community. Learn from real experience. Close your first deal in the Four Corners.</p>
+    <a href="#" onclick="startCheckout(); return false;">Join Four Corners Flippers → $997</a>
   </section>
 
   <!-- Footer -->
   <footer>
-    <p><span class="brand">SalesMaster</span> — Built from 500+ closed deals.</p>
+    <p><span class="brand">Four Corners Flippers</span> — Built from 500+ closed deals.</p>
   </footer>
 
   <script>
@@ -1369,17 +1341,11 @@
     const nav = document.getElementById('nav');
 
     // Utility: Calculate scroll progress through a section (0 to 1)
-    // Progress 0 = section just entering viewport
-    // Progress 0.15-0.2 = section is "in view" (sticky content visible)
-    // Progress 1 = section fully scrolled past
     function getScrollProgress(section, offset = 0) {
       const rect = section.getBoundingClientRect();
       const viewportHeight = window.innerHeight;
       const sectionHeight = section.offsetHeight;
 
-      // When section top hits viewport bottom = 0
-      // When section top hits viewport top = ~0.15 (this is when sticky content is visible)
-      // When section bottom leaves viewport top = 1
       const scrolled = viewportHeight - rect.top + offset;
       const totalScroll = sectionHeight + viewportHeight;
 
@@ -1395,14 +1361,12 @@
       return t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
     }
 
-    // Dramatic overshoot for "slam" effect
     function easeOutBack(t) {
       const c1 = 1.70158;
       const c3 = c1 + 1;
       return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
     }
 
-    // Elastic bounce
     function easeOutElastic(t) {
       if (t === 0 || t === 1) return t;
       return Math.pow(2, -10 * t) * Math.sin((t * 10 - 0.75) * (2 * Math.PI) / 3) + 1;
@@ -1428,7 +1392,6 @@
 
       const progress = getScrollProgress(crisisSection);
 
-      // Intro title - appears immediately when section enters
       if (crisisIntroH2) {
         const introProgress = mapProgress(progress, 0.05, 0.12, 0, 0, easeOutCubic);
         const yOffset = Math.round(80 * (1 - introProgress));
@@ -1443,7 +1406,6 @@
         crisisIntroP.style.transform = `translate3d(0, ${yOffset}px, 0)`;
       }
 
-      // Stats appear as you scroll through the section
       statRows?.forEach((row, index) => {
         const startPoint = 0.12 + (index * 0.1);
         const endPoint = startPoint + 0.08;
@@ -1492,7 +1454,6 @@
 
       const progress = getScrollProgress(solutionSection);
 
-      // Headline appears when you arrive
       if (solutionH2) {
         const h2Progress = mapProgress(progress, 0.08, 0.18, 0, 0, easeOutCubic);
         const yOffset = Math.round(80 * (1 - h2Progress));
@@ -1501,7 +1462,6 @@
         solutionH2.style.transform = `translate3d(0, ${yOffset}px, 0) scale(${scale.toFixed(3)})`;
       }
 
-      // Supporting text follows quickly
       if (solutionSub) {
         const subProgress = mapProgress(progress, 0.12, 0.22, 0, 0, easeOutCubic);
         const yOffset = Math.round(50 * (1 - subProgress));
@@ -1518,7 +1478,7 @@
     }
 
     // ============================================
-    // HOW IT WORKS SECTION - Steps reveal with stagger
+    // HOW IT WORKS SECTION
     // ============================================
     const howSection = document.getElementById('how-it-works');
     const howTitle = howSection?.querySelector('.section-title');
@@ -1529,7 +1489,6 @@
 
       const progress = getScrollProgress(howSection);
 
-      // Title appears when section enters
       if (howTitle) {
         const titleProgress = mapProgress(progress, 0.06, 0.14, 0, 0, easeOutCubic);
         const yOffset = Math.round(60 * (1 - titleProgress));
@@ -1537,7 +1496,6 @@
         howTitle.style.transform = `translate3d(0, ${yOffset}px, 0)`;
       }
 
-      // Steps reveal as you scroll through
       steps?.forEach((step, index) => {
         const startPoint = 0.1 + (index * 0.08);
         const endPoint = startPoint + 0.08;
@@ -1556,7 +1514,7 @@
     }
 
     // ============================================
-    // DIFFERENCE SECTION - Columns slide in from sides
+    // DIFFERENCE SECTION
     // ============================================
     const differenceSection = document.getElementById('difference');
     const diffTitle = differenceSection?.querySelector('.section-title');
@@ -1567,7 +1525,6 @@
 
       const progress = getScrollProgress(differenceSection);
 
-      // Title appears when section enters
       if (diffTitle) {
         const titleProgress = mapProgress(progress, 0.06, 0.14, 0, 0, easeOutCubic);
         const yOffset = Math.round(60 * (1 - titleProgress));
@@ -1575,7 +1532,6 @@
         diffTitle.style.transform = `translate3d(0, ${yOffset}px, 0)`;
       }
 
-      // Columns slide in quickly when you arrive
       comparisonCols?.forEach((col, index) => {
         const colProgress = mapProgress(progress, 0.08, 0.18, index, 0.02, easeOutCubic);
         const direction = index === 0 ? -1 : 1;
@@ -1584,7 +1540,6 @@
         const xOffset = Math.round(40 * direction * (1 - colProgress));
         col.style.transform = `translate3d(${xOffset}px, 0, 0)`;
 
-        // List items appear with columns
         const listItems = col.querySelectorAll('li');
         listItems.forEach((li, liIndex) => {
           const liProgress = mapProgress(progress, 0.12 + (liIndex * 0.02), 0.2 + (liIndex * 0.02), 0, 0, easeOutCubic);
@@ -1596,7 +1551,7 @@
     }
 
     // ============================================
-    // NUMBERS SECTION - Numbers pop with scale
+    // NUMBERS SECTION
     // ============================================
     const numbersSection = document.getElementById('numbers');
     const numbersTitle = numbersSection?.querySelector('.section-title');
@@ -1607,7 +1562,6 @@
 
       const progress = getScrollProgress(numbersSection);
 
-      // Title appears when section enters
       if (numbersTitle) {
         const titleProgress = mapProgress(progress, 0.06, 0.14, 0, 0, easeOutCubic);
         const yOffset = Math.round(60 * (1 - titleProgress));
@@ -1615,7 +1569,6 @@
         numbersTitle.style.transform = `translate3d(0, ${yOffset}px, 0)`;
       }
 
-      // Numbers appear as you scroll
       numberItems?.forEach((item, index) => {
         const startPoint = 0.1 + (index * 0.06);
         const endPoint = startPoint + 0.08;
@@ -1634,7 +1587,7 @@
     }
 
     // ============================================
-    // TEXT REVEAL SECTION - Words highlight based on scroll
+    // TEXT REVEAL SECTION
     // ============================================
     const revealText = document.getElementById('reveal-text');
     const textRevealSection = document.getElementById('text-reveal');
@@ -1643,8 +1596,7 @@
     if (revealText && textRevealSection) {
       const text = revealText.textContent.trim();
       const words = text.split(/\s+/);
-      // Highlight key powerful words
-      const highlightWords = ['never', 'guess', 'moment', 'hundreds', 'real', 'uncomfortable'];
+      const highlightWords = ['mentor', '500+', 'community', 'AI', '24/7', 'Farmington', 'home'];
       revealText.innerHTML = words.map(word => {
         const isHighlight = highlightWords.some(hw => word.toLowerCase().includes(hw.toLowerCase()));
         return `<span class="word${isHighlight ? ' highlight' : ''}">${word}</span>`;
@@ -1657,12 +1609,9 @@
 
       const progress = getScrollProgress(textRevealSection);
 
-      // Words start revealing once you're IN the section (progress > 0.1)
-      // and complete by the time you're 60% through
       const revealStart = 0.12;
       const revealEnd = 0.55;
 
-      // Map progress to word reveal
       const revealProgress = Math.max(0, Math.min(1, (progress - revealStart) / (revealEnd - revealStart)));
       const activeWordCount = Math.floor(revealProgress * wordElements.length);
 
@@ -1677,7 +1626,6 @@
 
     // ============================================
     // INTRODUCING & PRODUCT REVEAL SECTIONS
-    // Dramatic: dark → SalesMaster appears → background transitions to light
     // ============================================
     const introducingSection = document.getElementById('introducing');
     const introContent = introducingSection?.querySelector('.introducing-content');
@@ -1688,7 +1636,6 @@
     const productTitle = productSection?.querySelector('.product-title');
     const productBg = document.getElementById('product-bg');
 
-    // Simple linear interpolation - smoother than easing for scroll
     function lerp(start, end, t) {
       return start + (end - start) * Math.max(0, Math.min(1, t));
     }
@@ -1699,7 +1646,6 @@
       const progress = getScrollProgress(introducingSection);
 
       if (introLabel) {
-        // Use CSS transitions for butter-smooth feel
         const showIntro = progress > 0.1 && progress < 0.7;
         const fadeOut = progress > 0.6;
 
@@ -1724,21 +1670,13 @@
 
       const progress = getScrollProgress(productSection);
 
-      // BUTTER SMOOTH REVEAL using CSS transitions
-      // JavaScript sets target states, CSS handles the smooth interpolation
-      // Phase 1: Text fades in (progress 0.06+)
-      // Phase 2: Light bursts when text is visible (progress 0.14+)
-      // Phase 3: Underline grows (progress 0.22+)
-
       if (productContent && productTitle) {
-        // Text visibility - use CSS transition for smoothness
         const showText = progress > 0.06;
         productContent.style.opacity = showText ? '1' : '0';
         productContent.style.transform = showText
           ? 'translate3d(0, 0, 0) scale(1)'
           : 'translate3d(0, 20px, 0) scale(0.95)';
 
-        // Glow effect while text is visible but before light burst
         const showGlow = progress > 0.08 && progress < 0.18;
         if (showGlow) {
           productTitle.classList.add('glowing');
@@ -1746,17 +1684,13 @@
           productTitle.classList.remove('glowing');
         }
 
-        // LIGHT BURST - triggered when text is fully visible
-        // CSS transition handles the smooth fade
         const lightBurst = progress > 0.14;
         if (productBg) {
           productBg.style.opacity = lightBurst ? '1' : '0';
         }
 
-        // Text color - CSS transition handles smooth color change
         productTitle.style.color = lightBurst ? 'var(--text-dark)' : 'var(--text-light)';
 
-        // Gold underline grows smoothly after reveal
         const underlineProgress = Math.max(0, Math.min(1, (progress - 0.22) / 0.12));
         const underlineWidth = Math.round(underlineProgress * 60);
         productTitle.style.setProperty('--underline-width', `${underlineWidth}%`);
@@ -1764,7 +1698,7 @@
     }
 
     // ============================================
-    // PRICING, FAQ, FINAL CTA - Simple scroll triggers
+    // PRICING, FAQ, FINAL CTA
     // ============================================
     const pricingSection = document.getElementById('pricing');
     const pricingCard = pricingSection?.querySelector('.pricing-card');
@@ -1776,7 +1710,6 @@
 
       const progress = getScrollProgress(pricingSection);
 
-      // Title appears immediately when section enters
       if (pricingTitle) {
         const titleProgress = mapProgress(progress, 0.05, 0.12, 0, 0, easeOutCubic);
         const yOffset = Math.round(50 * (1 - titleProgress));
@@ -1784,7 +1717,6 @@
         pricingTitle.style.transform = `translate3d(0, ${yOffset}px, 0)`;
       }
 
-      // Card appears right after
       if (pricingCard) {
         const cardProgress = mapProgress(progress, 0.08, 0.16, 0, 0, easeOutCubic);
         const yOffset = Math.round(40 * (1 - cardProgress));
@@ -1792,7 +1724,6 @@
         pricingCard.style.transform = `translate3d(0, ${yOffset}px, 0)`;
       }
 
-      // Features appear quickly with the card
       pricingFeatures?.forEach((li, index) => {
         const liProgress = mapProgress(progress, 0.1 + (index * 0.02), 0.18 + (index * 0.02), 0, 0, easeOutCubic);
         const xOffset = Math.round(-15 * (1 - liProgress));
@@ -1810,7 +1741,6 @@
 
       const progress = getScrollProgress(faqSection);
 
-      // Title appears when section enters
       if (faqTitle) {
         const titleProgress = mapProgress(progress, 0.05, 0.12, 0, 0, easeOutCubic);
         const yOffset = Math.round(50 * (1 - titleProgress));
@@ -1818,7 +1748,6 @@
         faqTitle.style.transform = `translate3d(0, ${yOffset}px, 0)`;
       }
 
-      // FAQ items appear quickly
       faqItems?.forEach((item, index) => {
         const itemProgress = mapProgress(progress, 0.08 + (index * 0.03), 0.16 + (index * 0.03), 0, 0, easeOutCubic);
         const yOffset = Math.round(30 * (1 - itemProgress));
@@ -1837,7 +1766,6 @@
 
       const progress = getScrollProgress(finalCtaSection);
 
-      // Headline appears when section enters
       if (finalH2) {
         const h2Progress = mapProgress(progress, 0.05, 0.14, 0, 0, easeOutCubic);
         const yOffset = Math.round(60 * (1 - h2Progress));
@@ -1845,7 +1773,6 @@
         finalH2.style.transform = `translate3d(0, ${yOffset}px, 0)`;
       }
 
-      // Supporting text follows
       if (finalP) {
         const pProgress = mapProgress(progress, 0.08, 0.16, 0, 0, easeOutCubic);
         const yOffset = Math.round(40 * (1 - pProgress));
@@ -1853,7 +1780,6 @@
         finalP.style.transform = `translate3d(0, ${yOffset}px, 0)`;
       }
 
-      // CTA button appears
       if (finalA) {
         const aProgress = mapProgress(progress, 0.12, 0.2, 0, 0, easeOutCubic);
         const yOffset = Math.round(30 * (1 - aProgress));
@@ -1870,15 +1796,12 @@
     function onScroll() {
       if (!ticking) {
         requestAnimationFrame(() => {
-          // Nav state
           if (window.scrollY > 50) {
             nav.classList.add('scrolled');
           } else {
             nav.classList.remove('scrolled');
           }
 
-          // Dark section detection for nav
-          // Product reveal starts dark, transitions to light
           const darkSections = document.querySelectorAll('.crisis, .text-reveal, .introducing, .difference, .pricing, .final-cta');
           let inDarkSection = false;
           darkSections.forEach(section => {
@@ -1888,12 +1811,10 @@
             }
           });
 
-          // Check product-reveal separately - dark until background bursts to light
           if (productSection && productBg) {
             const rect = productSection.getBoundingClientRect();
             if (rect.top < 80 && rect.bottom > 80) {
               const bgOpacity = parseFloat(productBg.style.opacity) || 0;
-              // Nav switches when background is 70%+ light (after the burst)
               if (bgOpacity < 0.7) {
                 inDarkSection = true;
               }
@@ -1906,7 +1827,6 @@
             nav.classList.remove('dark');
           }
 
-          // Run all scroll-linked animations
           animateCrisis();
           animateTextReveal();
           animateIntroducing();
@@ -1927,7 +1847,6 @@
 
     window.addEventListener('scroll', onScroll, { passive: true });
 
-    // Initial call to set positions
     onScroll();
 
     // ============================================
@@ -1949,24 +1868,14 @@
     });
 
     // ============================================
-    // PRICING SELECTION
+    // CHECKOUT
     // ============================================
-    let selectedPlan = 'annual';
-
-    function selectPrice(el, plan) {
-      document.querySelectorAll('.price-option').forEach(opt => {
-        opt.classList.remove('selected');
-      });
-      el.classList.add('selected');
-      selectedPlan = plan;
-    }
-
-    async function startCheckout(plan) {
+    async function startCheckout() {
       try {
         const res = await fetch('/api/create-checkout', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ plan: plan || 'annual' }),
+          body: JSON.stringify({}),
         });
         const data = await res.json();
         if (data.url) {
@@ -1979,7 +1888,6 @@
 
     // ============================================
     // ANIMATED NUMBER COUNTERS
-    // Numbers count up when section scrolls into view
     // ============================================
     function animateCounter(element, target, suffix, duration = 2000) {
       let startTime = null;
@@ -1990,7 +1898,6 @@
         const elapsed = currentTime - startTime;
         const progress = Math.min(elapsed / duration, 1);
 
-        // Ease out cubic for smooth deceleration
         const easedProgress = 1 - Math.pow(1 - progress, 3);
         const currentValue = Math.floor(startValue + (target - startValue) * easedProgress);
 
@@ -2004,7 +1911,6 @@
       requestAnimationFrame(updateCounter);
     }
 
-    // IntersectionObserver to trigger counters when visible
     const counterElements = document.querySelectorAll('.number-value[data-count]');
     let countersAnimated = false;
 
@@ -2017,13 +1923,11 @@
             const target = parseInt(counter.dataset.count, 10);
             const suffix = counter.dataset.suffix || '';
 
-            // Stagger the animations slightly
             setTimeout(() => {
               animateCounter(counter, target, suffix, 1800);
             }, index * 200);
           });
 
-          // Disconnect observer after animation
           counterObserver.disconnect();
         }
       });
@@ -2032,7 +1936,6 @@
       rootMargin: '0px'
     });
 
-    // Observe the numbers section (numbersSection already defined above)
     if (numbersSection) {
       counterObserver.observe(numbersSection);
     }

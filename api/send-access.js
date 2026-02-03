@@ -26,18 +26,18 @@ module.exports = async function handler(req, res) {
   }
 
   await resend.emails.send({
-    from: process.env.EMAIL_FROM || 'SalesMaster <noreply@yourdomain.com>',
+    from: process.env.EMAIL_FROM || 'Four Corners Flippers <noreply@yourdomain.com>',
     to: email,
-    subject: 'Your SalesMaster Access Link',
+    subject: 'Your Four Corners Flippers Access Link',
     html: `
       <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 500px; margin: 0 auto; padding: 40px 20px;">
         <h1 style="color: #0a0a0a; font-size: 24px;">Your Access Link</h1>
-        <p style="color: #333; line-height: 1.6;">Here's your personal SalesMaster access link:</p>
+        <p style="color: #333; line-height: 1.6;">Here's your personal Four Corners Flippers access link:</p>
         <a href="${process.env.BASE_URL}/chat?token=${user.access_token}"
            style="display: inline-block; background: #D4A853; color: #0a0a0a; padding: 14px 28px; text-decoration: none; font-weight: 600; border-radius: 4px; margin: 20px 0;">
-          Open SalesMaster
+          Access Your Membership
         </a>
-        <p style="color: #666; font-size: 14px;">Don't share this link. It's tied to your subscription.</p>
+        <p style="color: #666; font-size: 14px;">Bookmark this link — it's your personal access key.</p>
       </div>
     `,
   });

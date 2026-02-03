@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Four Corners Flippers - Community</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      min-height: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0a0a0a;
+      color: #f0f0f0;
+    }
+
+    /* ---- Layout ---- */
+    .app {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid #1a1a1a;
+      position: sticky;
+      top: 0;
+      background: #0a0a0a;
+      z-index: 100;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: #D4A853;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+    }
+
+    .nav-link {
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #888;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .nav-link:hover {
+      color: #f0f0f0;
+      background: #1a1a1a;
+    }
+
+    .nav-link.active {
+      color: #D4A853;
+      background: rgba(212, 168, 83, 0.1);
+    }
+
+    .profile-btn {
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #888;
+      text-decoration: none;
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .profile-btn:hover {
+      border-color: #D4A853;
+      color: #D4A853;
+    }
+
+    /* ---- Main Content ---- */
+    .main {
+      flex: 1;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 24px 20px;
+      width: 100%;
+    }
+
+    /* ---- Tabs ---- */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+
+    .tab {
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      color: #888;
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .tab:hover {
+      border-color: #444;
+      color: #f0f0f0;
+    }
+
+    .tab.active {
+      background: #D4A853;
+      color: #0a0a0a;
+      border-color: #D4A853;
+    }
+
+    /* ---- Create Post ---- */
+    .create-post {
+      background: #111;
+      border: 1px solid #2a2a2a;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 24px;
+    }
+
+    .create-post textarea {
+      width: 100%;
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 8px;
+      padding: 12px;
+      color: #f0f0f0;
+      font-family: inherit;
+      font-size: 14px;
+      resize: none;
+      outline: none;
+      min-height: 80px;
+      margin-bottom: 12px;
+    }
+
+    .create-post textarea:focus {
+      border-color: #D4A853;
+    }
+
+    .create-post input {
+      width: 100%;
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: #f0f0f0;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .create-post input:focus {
+      border-color: #D4A853;
+    }
+
+    .create-post-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .category-select {
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 6px;
+      padding: 8px 12px;
+      color: #f0f0f0;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .post-btn {
+      background: #D4A853;
+      color: #0a0a0a;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .post-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .post-btn:not(:disabled):hover {
+      opacity: 0.85;
+    }
+
+    /* ---- Posts Feed ---- */
+    .posts {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .post {
+      background: #111;
+      border: 1px solid #2a2a2a;
+      border-radius: 12px;
+      padding: 16px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .post-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .post-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #D4A853;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 14px;
+      color: #0a0a0a;
+    }
+
+    .post-meta {
+      flex: 1;
+    }
+
+    .post-author {
+      font-weight: 500;
+      font-size: 14px;
+      color: #f0f0f0;
+    }
+
+    .post-time {
+      font-size: 12px;
+      color: #666;
+    }
+
+    .post-category {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 12px;
+      background: rgba(212, 168, 83, 0.1);
+      color: #D4A853;
+      text-transform: capitalize;
+    }
+
+    .post-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #f0f0f0;
+    }
+
+    .post-content {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #aaa;
+      white-space: pre-wrap;
+    }
+
+    .post-actions {
+      display: flex;
+      gap: 16px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #1a1a1a;
+    }
+
+    .post-action {
+      font-size: 13px;
+      color: #666;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.2s;
+    }
+
+    .post-action:hover {
+      color: #D4A853;
+    }
+
+    /* ---- Comments ---- */
+    .comments-section {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #1a1a1a;
+    }
+
+    .comment {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .comment-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: #aaa;
+      flex-shrink: 0;
+    }
+
+    .comment-body {
+      flex: 1;
+    }
+
+    .comment-author {
+      font-size: 13px;
+      font-weight: 500;
+      color: #f0f0f0;
+    }
+
+    .comment-content {
+      font-size: 13px;
+      color: #aaa;
+      line-height: 1.5;
+    }
+
+    .comment-time {
+      font-size: 11px;
+      color: #555;
+      margin-top: 2px;
+    }
+
+    .comment-input-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .comment-input {
+      flex: 1;
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 8px;
+      padding: 8px 12px;
+      color: #f0f0f0;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .comment-input:focus {
+      border-color: #D4A853;
+    }
+
+    .comment-submit {
+      background: #D4A853;
+      color: #0a0a0a;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .comment-submit:disabled {
+      opacity: 0.5;
+    }
+
+    /* ---- Members Tab ---- */
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .member-card {
+      background: #111;
+      border: 1px solid #2a2a2a;
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .member-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #D4A853;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 18px;
+      color: #0a0a0a;
+      flex-shrink: 0;
+    }
+
+    .member-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .member-name {
+      font-weight: 500;
+      font-size: 15px;
+      color: #f0f0f0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .member-location {
+      font-size: 13px;
+      color: #666;
+    }
+
+    .member-deals {
+      font-size: 12px;
+      color: #D4A853;
+      margin-top: 4px;
+    }
+
+    /* ---- Profile Modal ---- */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    .modal {
+      background: #111;
+      border: 1px solid #2a2a2a;
+      border-radius: 12px;
+      padding: 24px;
+      max-width: 400px;
+      width: 100%;
+    }
+
+    .modal h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      margin-bottom: 20px;
+      color: #D4A853;
+    }
+
+    .modal-field {
+      margin-bottom: 16px;
+    }
+
+    .modal-field label {
+      display: block;
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 6px;
+    }
+
+    .modal-field input,
+    .modal-field textarea {
+      width: 100%;
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: #f0f0f0;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .modal-field input:focus,
+    .modal-field textarea:focus {
+      border-color: #D4A853;
+    }
+
+    .modal-field textarea {
+      resize: none;
+      min-height: 80px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      margin-top: 20px;
+    }
+
+    .modal-cancel {
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      background: transparent;
+      border: 1px solid #2a2a2a;
+      color: #888;
+    }
+
+    .modal-save {
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #D4A853;
+      border: none;
+      color: #0a0a0a;
+    }
+
+    /* ---- Gate ---- */
+    .gate {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .gate .logo {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .gate p {
+      color: #888;
+      max-width: 360px;
+      line-height: 1.6;
+      margin-bottom: 24px;
+      font-size: 15px;
+    }
+
+    .gate-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .gate-form input {
+      background: #141414;
+      border: 1px solid #2a2a2a;
+      border-radius: 8px;
+      padding: 12px 16px;
+      color: #f0f0f0;
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .gate-form input:focus { border-color: #D4A853; }
+
+    .gate-form button {
+      background: #D4A853;
+      color: #0a0a0a;
+      border: none;
+      border-radius: 8px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .gate-msg {
+      margin-top: 12px;
+      font-size: 14px;
+      color: #4ade80;
+    }
+
+    .gate-msg.error { color: #f87171; }
+
+    .gate-link {
+      margin-top: 16px;
+      color: #555;
+      font-size: 13px;
+    }
+
+    .gate-link a {
+      color: #D4A853;
+      text-decoration: none;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #555;
+    }
+
+    .empty-state h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: #888;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 600px) {
+      header { padding: 12px 16px; }
+      .nav-links { display: none; }
+      .main { padding: 16px; }
+      .tabs { gap: 6px; }
+      .tab { padding: 6px 12px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Gate Screen -->
+  <div id="gate" class="gate hidden">
+    <div class="logo">Four Corners Flippers</div>
+    <p>Enter your email to get your access link. If you have an active membership, we'll send it to you.</p>
+    <form class="gate-form" id="gate-form">
+      <input type="email" id="gate-email" placeholder="Your email address" required>
+      <button type="submit">Send Access Link</button>
+    </form>
+    <div id="gate-msg" class="gate-msg hidden"></div>
+    <div class="gate-link">
+      Don't have access? <a href="/#pricing">Join Four Corners Flippers</a>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="app" class="app hidden">
+    <header>
+      <div class="header-left">
+        <div class="logo">Four Corners Flippers</div>
+        <nav class="nav-links">
+          <a href="/chat" class="nav-link">AI Mentor</a>
+          <a href="/community" class="nav-link active">Community</a>
+        </nav>
+      </div>
+      <button class="profile-btn" onclick="openProfileModal()">My Profile</button>
+    </header>
+
+    <main class="main">
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab active" data-tab="feed" onclick="switchTab('feed')">Feed</button>
+        <button class="tab" data-tab="wins" onclick="switchTab('wins')">Wins</button>
+        <button class="tab" data-tab="questions" onclick="switchTab('questions')">Questions</button>
+        <button class="tab" data-tab="deals" onclick="switchTab('deals')">Deals</button>
+        <button class="tab" data-tab="members" onclick="switchTab('members')">Members</button>
+      </div>
+
+      <!-- Create Post (hidden on members tab) -->
+      <div class="create-post" id="create-post">
+        <input type="text" id="post-title" placeholder="Title (optional for questions)">
+        <textarea id="post-content" placeholder="Share a win, ask a question, or discuss a deal..."></textarea>
+        <div class="create-post-footer">
+          <select class="category-select" id="post-category">
+            <option value="general">General</option>
+            <option value="wins">Win</option>
+            <option value="questions">Question</option>
+            <option value="deals">Deal</option>
+            <option value="resources">Resource</option>
+          </select>
+          <button class="post-btn" id="post-btn" onclick="createPost()">Post</button>
+        </div>
+      </div>
+
+      <!-- Posts Feed -->
+      <div id="posts-container" class="posts"></div>
+
+      <!-- Members Grid -->
+      <div id="members-container" class="members-grid hidden"></div>
+    </main>
+  </div>
+
+  <!-- Profile Modal -->
+  <div id="profile-modal" class="modal-overlay hidden" onclick="closeProfileModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <h3>Edit Profile</h3>
+      <div class="modal-field">
+        <label>Display Name</label>
+        <input type="text" id="profile-name" placeholder="Your name">
+      </div>
+      <div class="modal-field">
+        <label>Location</label>
+        <input type="text" id="profile-location" placeholder="e.g., Farmington, NM">
+      </div>
+      <div class="modal-field">
+        <label>Bio</label>
+        <textarea id="profile-bio" placeholder="Tell us about yourself and your RE journey..."></textarea>
+      </div>
+      <div class="modal-field">
+        <label>Deals Closed</label>
+        <input type="number" id="profile-deals" placeholder="0" min="0">
+      </div>
+      <div class="modal-actions">
+        <button class="modal-cancel" onclick="closeProfileModal()">Cancel</button>
+        <button class="modal-save" onclick="saveProfile()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TOKEN_KEY = 'fcf_token';
+    let token = null;
+    let currentTab = 'feed';
+    let profile = null;
+
+    const $gate = document.getElementById('gate');
+    const $app = document.getElementById('app');
+    const $postsContainer = document.getElementById('posts-container');
+    const $membersContainer = document.getElementById('members-container');
+    const $createPost = document.getElementById('create-post');
+    const $gateForm = document.getElementById('gate-form');
+    const $gateMsg = document.getElementById('gate-msg');
+
+    // --- Init ---
+    async function init() {
+      const params = new URLSearchParams(window.location.search);
+      const urlToken = params.get('token');
+
+      if (urlToken) {
+        token = urlToken;
+        localStorage.setItem(TOKEN_KEY, token);
+        window.history.replaceState({}, '', '/community');
+      } else {
+        token = localStorage.getItem(TOKEN_KEY);
+      }
+
+      if (token) {
+        const valid = await validateToken();
+        if (valid) {
+          showApp();
+          loadProfile();
+          loadPosts();
+          return;
+        }
+        localStorage.removeItem(TOKEN_KEY);
+      }
+
+      showGate();
+    }
+
+    async function validateToken() {
+      try {
+        const res = await fetch('/api/profile', {
+          headers: { 'Authorization': `Bearer ${token}` },
+        });
+        return res.ok;
+      } catch {
+        return false;
+      }
+    }
+
+    function showGate() {
+      $gate.classList.remove('hidden');
+      $app.classList.add('hidden');
+    }
+
+    function showApp() {
+      $gate.classList.add('hidden');
+      $app.classList.remove('hidden');
+    }
+
+    // --- Gate form ---
+    $gateForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('gate-email').value.trim();
+      if (!email) return;
+
+      const btn = $gateForm.querySelector('button');
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+
+      try {
+        await fetch('/api/send-access', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email }),
+        });
+        $gateMsg.textContent = 'If you have an active membership, check your email for the access link.';
+        $gateMsg.className = 'gate-msg';
+      } catch {
+        $gateMsg.textContent = 'Something went wrong. Try again.';
+        $gateMsg.className = 'gate-msg error';
+      }
+
+      $gateMsg.classList.remove('hidden');
+      btn.textContent = 'Send Access Link';
+      btn.disabled = false;
+    });
+
+    // --- Tabs ---
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+
+      if (tab === 'members') {
+        $createPost.classList.add('hidden');
+        $postsContainer.classList.add('hidden');
+        $membersContainer.classList.remove('hidden');
+        loadMembers();
+      } else {
+        $createPost.classList.remove('hidden');
+        $postsContainer.classList.remove('hidden');
+        $membersContainer.classList.add('hidden');
+        loadPosts(tab === 'feed' ? null : tab);
+      }
+    }
+
+    // --- Profile ---
+    async function loadProfile() {
+      try {
+        const res = await fetch('/api/profile', {
+          headers: { 'Authorization': `Bearer ${token}` },
+        });
+        const data = await res.json();
+        profile = data.profile;
+      } catch (err) {
+        console.error('Failed to load profile:', err);
+      }
+    }
+
+    function openProfileModal() {
+      if (profile) {
+        document.getElementById('profile-name').value = profile.display_name || '';
+        document.getElementById('profile-location').value = profile.location || '';
+        document.getElementById('profile-bio').value = profile.bio || '';
+        document.getElementById('profile-deals').value = profile.deals_closed || 0;
+      }
+      document.getElementById('profile-modal').classList.remove('hidden');
+    }
+
+    function closeProfileModal(e) {
+      if (!e || e.target === document.getElementById('profile-modal')) {
+        document.getElementById('profile-modal').classList.add('hidden');
+      }
+    }
+
+    async function saveProfile() {
+      const updates = {
+        display_name: document.getElementById('profile-name').value,
+        location: document.getElementById('profile-location').value,
+        bio: document.getElementById('profile-bio').value,
+        deals_closed: parseInt(document.getElementById('profile-deals').value) || 0,
+      };
+
+      try {
+        const res = await fetch('/api/profile', {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`,
+          },
+          body: JSON.stringify(updates),
+        });
+        const data = await res.json();
+        profile = data.profile;
+        closeProfileModal();
+      } catch (err) {
+        console.error('Failed to save profile:', err);
+      }
+    }
+
+    // --- Posts ---
+    async function loadPosts(category = null) {
+      try {
+        const url = category ? `/api/posts?category=${category}` : '/api/posts';
+        const res = await fetch(url, {
+          headers: { 'Authorization': `Bearer ${token}` },
+        });
+        const data = await res.json();
+        renderPosts(data.posts);
+      } catch (err) {
+        console.error('Failed to load posts:', err);
+        $postsContainer.innerHTML = '<div class="empty-state"><h3>Failed to load posts</h3></div>';
+      }
+    }
+
+    function renderPosts(posts) {
+      if (!posts || posts.length === 0) {
+        $postsContainer.innerHTML = '<div class="empty-state"><h3>No posts yet</h3><p>Be the first to share!</p></div>';
+        return;
+      }
+
+      $postsContainer.innerHTML = posts.map(post => `
+        <div class="post" data-id="${post.id}">
+          <div class="post-header">
+            <div class="post-avatar">${getInitials(post.users?.display_name || 'Member')}</div>
+            <div class="post-meta">
+              <div class="post-author">${post.users?.display_name || 'Member'}</div>
+              <div class="post-time">${formatTime(post.created_at)}</div>
+            </div>
+            <span class="post-category">${post.category}</span>
+          </div>
+          ${post.title ? `<div class="post-title">${escapeHtml(post.title)}</div>` : ''}
+          <div class="post-content">${escapeHtml(post.content)}</div>
+          <div class="post-actions">
+            <span class="post-action" onclick="toggleComments('${post.id}')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+              Comment
+            </span>
+          </div>
+          <div class="comments-section hidden" id="comments-${post.id}"></div>
+        </div>
+      `).join('');
+    }
+
+    async function createPost() {
+      const title = document.getElementById('post-title').value.trim();
+      const content = document.getElementById('post-content').value.trim();
+      const category = document.getElementById('post-category').value;
+
+      if (!content) return;
+
+      const btn = document.getElementById('post-btn');
+      btn.disabled = true;
+      btn.textContent = 'Posting...';
+
+      try {
+        await fetch('/api/posts', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`,
+          },
+          body: JSON.stringify({ title, content, category }),
+        });
+
+        document.getElementById('post-title').value = '';
+        document.getElementById('post-content').value = '';
+        loadPosts(currentTab === 'feed' ? null : currentTab);
+      } catch (err) {
+        console.error('Failed to create post:', err);
+      }
+
+      btn.disabled = false;
+      btn.textContent = 'Post';
+    }
+
+    // --- Comments ---
+    async function toggleComments(postId) {
+      const section = document.getElementById(`comments-${postId}`);
+      if (section.classList.contains('hidden')) {
+        section.classList.remove('hidden');
+        await loadComments(postId);
+      } else {
+        section.classList.add('hidden');
+      }
+    }
+
+    async function loadComments(postId) {
+      const section = document.getElementById(`comments-${postId}`);
+
+      try {
+        const res = await fetch(`/api/comments?post_id=${postId}`, {
+          headers: { 'Authorization': `Bearer ${token}` },
+        });
+        const data = await res.json();
+
+        const commentsHtml = data.comments.map(c => `
+          <div class="comment">
+            <div class="comment-avatar">${getInitials(c.users?.display_name || 'M')}</div>
+            <div class="comment-body">
+              <div class="comment-author">${c.users?.display_name || 'Member'}</div>
+              <div class="comment-content">${escapeHtml(c.content)}</div>
+              <div class="comment-time">${formatTime(c.created_at)}</div>
+            </div>
+          </div>
+        `).join('');
+
+        section.innerHTML = `
+          ${commentsHtml}
+          <div class="comment-input-row">
+            <input type="text" class="comment-input" id="comment-input-${postId}" placeholder="Write a comment...">
+            <button class="comment-submit" onclick="submitComment('${postId}')">Send</button>
+          </div>
+        `;
+
+        // Enter key support
+        document.getElementById(`comment-input-${postId}`).addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') submitComment(postId);
+        });
+      } catch (err) {
+        section.innerHTML = '<p style="color: #666; font-size: 13px;">Failed to load comments</p>';
+      }
+    }
+
+    async function submitComment(postId) {
+      const input = document.getElementById(`comment-input-${postId}`);
+      const content = input.value.trim();
+      if (!content) return;
+
+      try {
+        await fetch('/api/comments', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`,
+          },
+          body: JSON.stringify({ post_id: postId, content }),
+        });
+        loadComments(postId);
+      } catch (err) {
+        console.error('Failed to submit comment:', err);
+      }
+    }
+
+    // --- Members ---
+    async function loadMembers() {
+      try {
+        const res = await fetch('/api/members', {
+          headers: { 'Authorization': `Bearer ${token}` },
+        });
+        const data = await res.json();
+        renderMembers(data.members);
+      } catch (err) {
+        console.error('Failed to load members:', err);
+        $membersContainer.innerHTML = '<div class="empty-state"><h3>Failed to load members</h3></div>';
+      }
+    }
+
+    function renderMembers(members) {
+      if (!members || members.length === 0) {
+        $membersContainer.innerHTML = '<div class="empty-state"><h3>No members yet</h3></div>';
+        return;
+      }
+
+      $membersContainer.innerHTML = members.map(m => `
+        <div class="member-card">
+          <div class="member-avatar">${getInitials(m.display_name || 'Member')}</div>
+          <div class="member-info">
+            <div class="member-name">${m.display_name || 'Member'}</div>
+            ${m.location ? `<div class="member-location">${escapeHtml(m.location)}</div>` : ''}
+            ${m.deals_closed > 0 ? `<div class="member-deals">${m.deals_closed} deal${m.deals_closed !== 1 ? 's' : ''} closed</div>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // --- Helpers ---
+    function getInitials(name) {
+      return name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function formatTime(iso) {
+      const date = new Date(iso);
+      const now = new Date();
+      const diff = (now - date) / 1000;
+
+      if (diff < 60) return 'just now';
+      if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
+      if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
+      if (diff < 604800) return `${Math.floor(diff / 86400)}d ago`;
+      return date.toLocaleDateString();
+    }
+
+    // --- Start ---
+    init();
+  </script>
+</body>
+</html>
